@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyDesk Snap · Python 工作台</title>
+<!-- LICENSES -->
+<style>/*EDITOR*/</style>
+<style>/*APPSTYLE*/</style></head>
+<body>
+<header>
+<div class="logo" role="img" aria-label="PC"></div><b class="wordmark">PyDesk Snap</b><button class="mini" data-act="prefs" title="项目设置" data-icon="menu"></button>
+<button data-act="prefs" title="编辑项目和文件名"><span class="tag" id="tag">SL</span><span id="project"></span><i data-icon="down"></i></button>
+<button id="aiBadge" hidden title="AI 临时工作区">AI · 连接中</button><button id="importFiles" title="导入 .py 文件（Ctrl + O）"><i data-icon="upload"></i><span>导入 .py</span></button><button id="outline" class="wide" data-act="outline" title="跳转到当前文件的类与函数"><span id="caption">文件结构</span><i data-icon="down"></i></button>
+<span class="grow"></span>
+<div class="row tools">
+<button class="normal config" data-act="prefs" title="运行配置"><i data-icon="py"></i><span id="config" class="ellipsis" style="max-width:13vw"></span><i data-icon="down"></i></button>
+<button hidden id="launch" title="运行当前文件（Shift + F10）" aria-label="运行当前文件" class="green"><i data-icon="play"></i><span id="guide">运行</span></button>
+<button id="stop" hidden title="停止运行（Ctrl + F2）" aria-label="停止程序" data-icon="stop"></button>
+<button id="mock" data-act="preview" title="显示预设输出（Shift + F10）" class="green"><i data-icon="play"></i>预览输出</button>
+<button data-act="new" class="normal" title="新建 Python 文件" data-icon="python"></button>
+<button data-act="prefs" class="normal" title="运行选项" data-icon="more"></button>
+<span style="width:clamp(10px,4vw,60px)" class="wide"></span>
+<div class="cameraBox">
+<button id="shot" title="一键保存完整代码和运行结果（PNG）" aria-label="保存代码和结果合图" data-icon="camera"></button>
+<button id="shotMore" title="选择截图范围" aria-label="截图选项" aria-expanded="false" aria-controls="shotMenu" data-icon="down"></button>
+</div>
+<button data-act="copycode" title="复制当前文件的代码" data-icon="copy"></button>
+<button data-act="search" title="查找（Ctrl + F）" data-icon="search"></button>
+<button data-act="prefs" title="设置项目、路径和退出码" data-icon="gear"></button>
+<button id="export" data-act="save" title="保存到本机（Ctrl + S）"><i data-icon="save"></i><span class="wide">导出 .py 文件</span></button>
+<button class="normal" data-act="tree" title="切换项目栏" data-icon="sidebar"></button>
+<button class="normal" data-act="run" title="切换运行窗口" data-icon="panel"></button>
+<button class="normal" data-act="full" title="切换全屏" data-icon="full"></button>
+</div></header>
+<main>
+<div class="rail">
+<button id="treeToggle" data-act="tree" title="项目（Alt + 1）" data-icon="folder"></button>
+<div class="rule"></div>
+<button data-act="outline" title="文件结构" data-icon="structure"></button>
+<button data-act="prefs" title="其他设置" data-icon="dots"></button>
+<span class="grow"></span>
+<button id="runToggle" data-act="run" title="运行面板（Alt + 4）" data-icon="play"></button>
+<button class="low" data-act="new" title="新建 Python 文件" data-icon="python"></button>
+<button class="low" data-act="save" title="下载当前文件" data-icon="box"></button>
+<button class="low" data-act="preview" title="运行或预览（Shift + F10）" data-icon="services"></button>
+<button data-act="edit" title="编辑预设输出" data-icon="term"></button>
+<button data-act="help" title="使用说明" data-icon="help"></button>
+<button class="low" data-act="outline" title="查看类与方法" data-icon="branch"></button>
+</div>
+<div id="space">
+<div id="upper">
+<aside>
+<div class="heading">项目 <i data-icon="down"></i><span class="grow"></span><button data-act="new" class="mini" title="新建文件" data-icon="add"></button><button data-act="tree" class="mini" title="隐藏项目" data-icon="minus"></button></div>
+<div class="folder"><i data-icon="down"></i><i data-icon="folder"></i><b id="root" style="flex-shrink:0;max-width:70%" class="ellipsis"></b><span class="dim ellipsis" id="path"></span></div>
+
+<div id="tree"></div>
+<button class="sideLoad" id="sideLoad" title="支持多选和拖放"><i data-icon="upload"></i>导入 .py <span>Ctrl + O</span></button>
+</aside>
+<div id="vbar" title="拖动调整项目栏宽度"></div>
+<div id="right">
+<nav><div id="tabs"></div><span class="grow"></span><button data-act="new" class="mini" data-icon="add" title="新建文件"></button><button data-act="prefs" class="mini" data-icon="more" title="文件设置"></button></nav>
+<div class="row" id="find" hidden><input id="query" placeholder="查找" aria-label="查找"><span id="count" class="dim"></span><button data-act="prevMatch" title="上一个匹配项" data-icon="up" class="mini"></button><button data-act="nextMatch" title="下一个匹配项" data-icon="arrow" class="mini"></button><button class="mini" data-act="closeSearch" title="关闭查找">×</button></div>
+<div id="editor"></div>
+</div></div>
+<div id="hbar" title="拖动调整运行窗口高度"></div>
+<section id="run">
+<div class="row runhead"><strong>运行</strong><div class="tab selected"><i data-icon="py"></i><span id="runname" class="ellipsis" style="max-width:26vw"></span><span data-act="run" class="close" title="隐藏运行面板">×</span></div><span class="grow"></span>
+<button id="back" hidden>查看运行记录</button><button id="editOut" data-act="edit"><i data-icon="pen"></i>编辑模拟输出</button><button class="mini" data-act="prefs" title="配置退出码和路径" data-icon="more"></button><button data-act="run" class="mini" data-icon="minus" title="收起"></button></div>
+<div class="runtools">
+<button id="rerun" class="mini green" data-act="preview" title="预览已填写的输出" data-icon="replay"></button>
+<button id="halt" disabled class="mini" data-icon="stop" title="停止程序（Ctrl + F2）"></button>
+<span class="split"></span><button class="mini" data-act="prefs" data-icon="more" title="运行设置"></button>
+</div>
+<div class="runbody">
+<div class="runbar">
+<button class="mini" data-act="top" title="滚动到开头" data-icon="up"></button>
+<button class="mini" data-act="bottom" title="滚动到末尾" data-icon="arrow"></button>
+<button id="wrap" class="mini on" data-act="wrap" title="切换自动换行" data-icon="wrap"></button>
+<button class="mini" data-act="copy" title="复制输出内容" data-icon="copy"></button>
+<button class="mini" data-act="clear" title="清空当前输出" data-icon="trash"></button>
+</div>
+<div id="live" hidden><div id="actual"></div><div id="log"></div><form id="stdin" hidden><span class="typed">❯</span><input id="line" maxlength="4096" autocomplete="off" aria-label="运行输入" placeholder="程序需要输入时，在此输入并按 Enter"><button>发送 ↵</button></form><div id="result"></div></div>
+<div id="console"><div id="cmd"></div><textarea aria-label="预设输出" spellcheck="false" rows="1" id="out" placeholder="点击这里填写运行结果…"></textarea><div id="end"></div></div>
+</div></section>
+</div>
+<div class="rail endrail">
+<button data-act="help" title="使用说明与快捷键" data-icon="help"></button>
+<button data-act="search" title="在文件中查找" data-icon="search"></button>
+</div></main>
+<dialog id="symbols"><div class="heading">文件结构 <span class="grow"></span><span class="dim ellipsis" id="symbolfile"></span></div><div id="symbolsList"></div><form method="dialog"><button>关闭</button></form></dialog>
+<footer><div class="row ellipsis normal"><i data-icon="folder"></i><span class="ellipsis" id="crumb"></span> › <i data-icon="py"></i><span id="leaf"></span></div><span class="grow"></span><span id="status"></span><span class="split normal"></span><span id="pos"></span><span class="wide">UTF-8　 4 个空格</span><span class="normal" id="version">离线编辑</span><span id="mode" style="color:#93b9fa">模拟输出</span></footer>
+<dialog id="settings"><form id="form">
+<h2>项目与运行设置</h2>
+<label>项目名称<input id="pr" required maxlength="64"></label>
+<label>演示用目录<input id="dir" required></label>
+<label>演示用解释器路径<input id="exe" required></label>
+<div class="row"><label style="flex:2">当前文件名<input id="fn" required maxlength="70"></label><label>起始行号<input type="number" min="1" max="999999" id="start" required></label></div>
+<div class="row"><label>退出代码<input type="number" id="exit" required></label><label>输出颜色<select id="tone"><option value="auto">按退出码</option><option value="normal">普通</option><option value="err">错误红色</option></select></label><label>字号<input type="number" min="11" max="26" id="font" required></label></div>
+<div class="dim">路径、退出码和配色仅影响模拟输出。本机运行使用启动器的解释器，报错行号从 1 开始。</div>
+<div class="row"><button id="resetDesk" type="button">清除工作区</button><span class="grow"></span><button type="button" data-act="cancel">取消</button><button class="primary">应用</button></div></form></dialog>
+<dialog id="help"><h2>PyDesk Snap · {{VERSION}}</h2><div style="line-height:1.75"><p>按 Ctrl + O 导入一个或多个 UTF-8 编码的 .py 文件，也可以直接把文件拖入窗口。编辑只影响副本，Ctrl + S 下载当前源码。</p><p>直接打开 HTML 可以编辑和预览，不能执行代码。手工填写的输出会标明“模拟输出”。</p><p>如需真实运行，请用 Local 或 AI 包内的 Start-Python.cmd 启动，选中入口文件后按 Shift + F10。Ctrl + F2 停止。请只执行可信代码。运行目录临时创建，最多 120 秒，输出上限 256 KiB。</p><p>点相机保存代码和结果合图。点旁边箭头选择单图、分图或整窗。长图可自动降至 1 倍或分页。</p><p>使用共享电脑时，请先下载要保留的文件，再打开设置，点“清除工作区”。下载的文件需另行处理。</p></div><button class="primary" data-act="done">知道了</button></dialog>
+<input type="file" hidden id="pyFiles" multiple accept=".py"><div id="shotMenu" hidden aria-label="截图导出">
+<button data-shot="both" data-icon="merge">代码与运行结果<span>合为一张</span></button>
+<button data-shot="code" data-icon="code">仅完整代码<span>PNG</span></button>
+<button data-shot="out" data-icon="term">仅运行结果<span>PNG</span></button>
+<button data-shot="pair" data-icon="pair">代码和结果分开保存<span>ZIP</span></button>
+<div class="rule"></div>
+<button data-shot="whole" data-icon="panel">整个 IDE 界面<span>长截图</span></button>
+<div class="rule"></div>
+<label class="quality">图片清晰度<select id="shotScale"><option value="2">高清 2×</option><option value="1">原尺寸 1×</option></select></label>
+<div class="note" id="shotNote">自动展开全部内容。截图不会执行代码。</div>
+</div>
+<div id="shotToast" role="status" hidden></div>
+<dialog id="review">
+<h2>允许运行 <span id="reviewName"></span> 吗？</h2>
+<p>这会用本机权限执行 Python。请检查入口代码和可能被导入的其他文件。AI 可以读取运行结果并向程序发送输入。</p>
+<div id="reviewCode"></div>
+<div class="row" style="margin-top:16px"><span class="dim">仅本次 · 120 秒上限</span><span class="grow"></span><button id="denyRun" autofocus>拒绝</button><button id="allowRun" class="primary">允许本次运行</button></div>
+</dialog>
+<dialog id="aiHelp"><h2>AI 临时工作区</h2><p>此窗口独立于你的普通项目。连接的 MCP 客户端可读取、更改这里的代码和输出，也可以保存截图。不要粘贴密码等敏感信息。</p><p>关闭标签页前请用 Ctrl + S 导出要保留的文件。截图保存在程序目录下的 AI-Captures 文件夹。</p><form method="dialog"><button class="primary">知道了</button></form></dialog>
+<script>/*LIB*/</script>
+<script>/*APP*/</script></body></html>
