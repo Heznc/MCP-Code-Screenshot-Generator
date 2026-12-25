@@ -67,7 +67,7 @@ gh release create v1.4.0-preview.1 --prerelease --draft --verify-tag --title "Py
 
 更新中英文文档及三个版本的入门说明。先更新 VERSION、CHANGELOG、发布说明和下载包名。MCP 工具版本在 python_lite_mcp.py 的 serverInfo 中单独维护。重新构建并测试，提交后使用新标签。工作流只做构建与测试，不会替你公开仓库或发布 Release。
 
-仓库简介建议填写“用浏览器整理代码、模拟输出和终端记录。支持 24 个工作区、长截图、Python 本机运行和 MCP 协作。” 推荐主题为 `python`、`code-screenshot`、`offline`、`mcp`、`education`。
+GitHub 项目名为 **MCP 代码截图生成器**（MCP Code Screenshot Generator）。仓库简介应说明 AI 写代码、通过 MCP 导出模拟截图的流程。保留 `mcp-server`、`code-screenshot`、`ai-agents` 和 `code-to-image` 等主题。现有发行包继续使用 `PyDeskSnap` 前缀。
 
 ## 可选的 MCP 浏览器回归测试
 

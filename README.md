@@ -1,16 +1,44 @@
-# PyDesk Snap
+![MCP 代码截图生成器 · AI 写代码，MCP 排版，导出模拟截图](docs/images/cover-zh.png)
 
-**简体中文** · [English](README.en.md)
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a>　｜　
+  <a href="https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-AI.zip"><strong>下载 AI 版 ↓</strong></a> · <a href="README-AI.md">接入 MCP</a> · <a href="https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/tag/v1.4.0-preview.1">全部版本与校验值</a>
+</p>
 
-**把已有的代码、输出和终端记录整理成清晰的截图。** 在临时电脑上，用浏览器打开一个 HTML 文件就能开始编辑。要验证 Python 程序，再用本机解释器运行。
+**MCP 代码截图生成器**（MCP Code Screenshot Generator，原 PyDesk Snap）让 AI 在写完代码后，直接调用本地 MCP 服务，把源码和模拟输出排成一张 PNG。做教程、写技术博客或准备课堂演示时，描述想展示的例子就行。已有代码也可以拖进浏览器，离线生成截图，无需安装大型 IDE。
 
-`v1.4.0-preview.1` · 24 个工作区 · 20 种语法高亮 · 31 种文件后缀 · 31 个 MCP 工具
+**31 个 MCP 工具**　·　**24 个工作区**　·　**20 种语法高亮**　·　**31 种文件后缀**　·　`v1.4.0-preview.1`
 
-[快速上手](docs/GUIDE.md) · [界面与文件格式](docs/IDE.md) · [CentOS 7](docs/CENTOS.md) · [AI 接入](README-AI.md) · [本版更新](CHANGELOG.md)
+## 让 AI 写代码，再生成一张图
 
-## 第一次用，先导出一张图
+解压 **AI 版**，准备好 Python 3.9+。Windows 上已安装 Codex CLI 的用户可以双击 `Start-AI.cmd`，确认路径后注册 `python-lite`。其他支持本地 stdio 的客户端可参考 [MCP 配置示例](README-AI.md)。在新对话里试试这句话。
 
-[下载 v1.4.0-preview.1](https://github.com/Heznc/PyDeskSnap/releases/tag/v1.4.0-preview.1) · [选版本](docs/EDITIONS.md) · [查看本版变化](docs/RELEASE-NOTES-v1.4.0-preview.1.md)
+> 用 python-lite 打开 Python 工作区。自己写一个 scores.py，求 86、92、78、96 的平均分，打印英文 Average 和一位小数。不要运行程序。推算预期结果，用 set_mock_output 填入模拟输出，再用 capture 把代码和结果合成一张 2 倍 PNG，返回图片路径。
+
+<p align="center">
+  <img src="docs/images/mcp-example.png" width="550" alt="通过 MCP 导出的代码与模拟输出合图，四个分数的平均值为 88.0，右下角标注模拟输出">
+</p>
+
+上图由项目的 MCP 服务导出。AI 客户端负责写代码和推算结果，`python-lite` 负责排版和保存。右下角的 **模拟输出** 表示这段程序没有执行。
+
+<details>
+<summary>查看这张图的 MCP 调用顺序和参数</summary>
+
+| 工具 | 传入内容 |
+| --- | --- |
+| `open_workspace` | 打开临时工作区，首次使用默认进入 Python |
+| `create_file` | 文件名 `scores.py`，`code` 传入 AI 写好的源码 |
+| `configure_python` | `{"project":"ScoreLab","font":18,"dir":"D:\\Demo","exe":"python"}` |
+| `set_mock_output` | `{"text":"Average: 88.0","exit_code":0}` |
+| `capture` | `{"kind":"both","scale":2}`，图片保存在服务目录下的 `AI-Captures/` |
+
+需要验证结果时，可请 AI 调用 `run_code`，在浏览器中亲自确认后再导出本机运行图。
+
+</details>
+
+## 手动截图，离线也能用
+
+[使用教程](docs/GUIDE.md) · [界面与文件格式](docs/IDE.md) · [CentOS 7](docs/CENTOS.md) · [版本对照](docs/EDITIONS.md) · [更新记录](CHANGELOG.md)
 
 1. 解压后双击 `Python-Demo.html`，推荐使用桌面版 Chrome 或 Edge。
 2. 点左上角软件图标，选择 **WebStorm**。在左侧点 `index.html` 或 `style.css`，可以直接修改示例。
@@ -20,11 +48,13 @@
 
 ## 选哪个版本
 
-| 你要做什么 | 解压哪个包 | 从哪里开始 |
+现有发行包沿用 `PyDeskSnap` 文件名，已配置的 `python-lite` 服务可以继续使用。
+
+| 你要做什么 | 下载 ZIP | 从哪里开始 |
 | --- | --- | --- |
-| 在机房或临时电脑上编辑、配图 | **Offline** | 双击 `Python-Demo.html`，可断网使用 |
-| 运行 Python，输入数据，检查结果 | **Local** | 在装有 Python 3.9+ 的 Windows 电脑上双击 `Start-Python.cmd` |
-| 让 AI 操作同一个临时工作区 | **AI** | 先[注册本地 MCP 服务](README-AI.md)，再让客户端调用 `open_workspace` |
+| 在机房或临时电脑上编辑、配图 | [**Offline**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-Offline.zip) | 双击 `Python-Demo.html`，可断网使用 |
+| 运行 Python，输入数据，检查结果 | [**Local**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-Local.zip) | 在装有 Python 3.9+ 的 Windows 电脑上双击 `Start-Python.cmd` |
+| 让 AI 操作同一个临时工作区 | [**AI**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-AI.zip) | 先[注册本地 MCP 服务](README-AI.md)，再让客户端调用 `open_workspace` |
 
 三个包的界面相同。AI 包含 Local 的功能。直接打开任意包里的 HTML 都是离线模式。下载源码包后，也可以直接使用根目录下的入口。
 

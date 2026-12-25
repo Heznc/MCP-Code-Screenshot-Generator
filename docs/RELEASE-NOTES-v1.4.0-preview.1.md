@@ -10,7 +10,7 @@
 
 只有 Local 和 AI 的 Python 主工作区支持真实运行。其他编辑器和终端用于模拟展示，AI 发起运行时需要本人逐次确认。
 
-[中文教程](https://github.com/Heznc/PyDeskSnap/blob/v1.4.0-preview.1/docs/GUIDE.md) · [MCP 接入](https://github.com/Heznc/PyDeskSnap/blob/v1.4.0-preview.1/README-AI.md)
+[中文教程](https://github.com/Heznc/MCP-Code-Screenshot-Generator/blob/v1.4.0-preview.1/docs/GUIDE.md) · [MCP 接入](https://github.com/Heznc/MCP-Code-Screenshot-Generator/blob/v1.4.0-preview.1/README-AI.md)
 
 ## English
 
@@ -24,4 +24,4 @@ Open one HTML file on a temporary computer to edit code, prepare terminal transc
 
 Only Python in Local and AI supports actual execution. Other editors and terminals simulate output. Each AI execution request requires your approval.
 
-[English guide](https://github.com/Heznc/PyDeskSnap/blob/v1.4.0-preview.1/docs/GUIDE.en.md) · [MCP setup](https://github.com/Heznc/PyDeskSnap/blob/v1.4.0-preview.1/README-AI.en.md)
+[English guide](https://github.com/Heznc/MCP-Code-Screenshot-Generator/blob/v1.4.0-preview.1/docs/GUIDE.en.md) · [MCP setup](https://github.com/Heznc/MCP-Code-Screenshot-Generator/blob/v1.4.0-preview.1/README-AI.en.md)

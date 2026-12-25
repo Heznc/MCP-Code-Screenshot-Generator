@@ -26,3 +26,5 @@ On a development machine with Playwright and Chrome, run the scripts in `tests/b
 5. Check file names and hashes before publishing, then verify the release page and downloads. The repository workflow builds and tests only.
 
 The automatic GitHub source archives do not replace the three user editions.
+
+The GitHub project name is **MCP Code Screenshot Generator**. Describe how agents write code and export screenshots with simulated output through MCP. Keep relevant topics such as `mcp-server`, `code-screenshot`, `ai-agents` and `code-to-image`. Existing release assets retain the `PyDeskSnap` prefix.
