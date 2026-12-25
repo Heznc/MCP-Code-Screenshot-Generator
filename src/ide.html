@@ -1,0 +1,20 @@
+<dialog id="termSetup"><form id="termForm">
+<h2>终端设置</h2><label>窗口或标签页标题<input id="termCaption" maxlength="65" required></label>
+<label>提示符<input id="termPrompt" maxlength="180" required></label><label>字号<input type="number" id="termFont" min="11" max="26" required></label>
+<p>修改提示符会同步替换当前记录中的行首提示符。可直接编辑记录。Enter 模拟输入，Shift+Enter 换行，Ctrl+Enter 插入提示符。此窗口不执行系统命令。</p>
+<div class="row"><button type="button" id="termCancel">取消</button><button class="primary">应用</button></div>
+</form></dialog>
+<div id="ide" hidden></div>
+<div id="idePopup" class="vmMenu" hidden></div>
+<input id="idePicker" type="file" multiple hidden accept=".java,.py,.c,.cc,.cpp,.cxx,.hpp,.h,.js,.ts,.txt,.sql,.ipynb,.md,.html,.htm,.css,.php,.cs,.go,.rs,.sh,.bash,.r,.m,.kt,.kts,.lua,.ps1,.bat,.cmd">
+<dialog id="ideSettings"><form id="ideSetup">
+<h2 id="ideHeading"></h2>
+<div class="row"><label>项目名称<input id="ideProject" required maxlength="64"></label><label>文件名<input id="ideFilename" required maxlength="72"></label></div>
+<label><span id="ixPathLabel">演示工作目录</span><input id="idePath" maxlength="255" required></label>
+<label>运行命令或控制台标题<input id="ideCommand" maxlength="500" placeholder="留空时自动生成"></label>
+<div class="row"><label>字号<input type="number" min="11" max="26" required id="ideFont"></label><label>起始行号<input type="number" min="1" max="999999" required id="ideStart"></label><label>执行序号<input type="number" id="ideCount" min="0" max="9999999" placeholder="留空"></label><label>退出码<input required type="number" id="ideExit" min="-2147483648" max="2147483647"></label></div>
+<label><span id="ixOutLabel">模拟输出</span><textarea rows="5" id="ideResult" spellcheck="false"></textarea></label>
+<div id="ixSetupHint">下方输出可直接编辑。绿色运行键预览预设内容，不会执行代码。Ctrl+O 导入文件，Ctrl+S 保存源码，Ctrl+F 查找。</div>
+<div class="row"><button type="button" id="ideClear">重置此工作区</button><span class="grow"></span><button type="button" id="ideCancel">取消</button><button class="primary">应用</button></div>
+</form></dialog>
+<dialog id="ideName"><form id="ideCreate"><h2>新建文件</h2><input required maxlength="72" id="ideNew"><div class="row"><span class="grow"></span><button type="button" id="ideAbort">取消</button><button class="primary">新建</button></div></form></dialog>

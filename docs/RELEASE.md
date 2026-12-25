@@ -1,9 +1,11 @@
 # 维护者指南 · 从源码包发布到 GitHub
 
-## 先分清两个目录
+**简体中文** · [English](RELEASE.en.md)
 
-- `repository/` 是要提交到 Git 的项目根目录，含点文件、源码、截图、许可证和已构建 HTML。若已进入仓库，可以直接从构建开始。
-- `releases/` 仅用于发布页附件。不要把外层总包、用户工作区、课程文档或三份 ZIP 再提交到仓库。自行构建时相同的发布文件出现在 `dist/`。
+## 在哪里构建
+
+- 解压源码包，进入含有 `build.py` 和 `VERSION` 的 `PyDeskSnap/` 目录。已有仓库时，进入仓库根目录。
+- 构建产物位于 `dist/`。只把三个发行 ZIP 和校验清单作为发布附件，避免提交个人工作区和临时导出文件。
 
 ## 1. 本地构建
 
@@ -40,29 +42,35 @@ git diff --cached --stat
 核对待提交文件后，再执行以下命令。只有最后两条 push 会把内容和标签传到远端。
 
 ```powershell
-git commit -m "Release PyDesk Snap v1.0.0"
+git commit -m "Release PyDesk Snap v1.4.0-preview.1"
 git remote add origin https://github.com/OWNER/REPO.git
-git tag -a v1.0.0 -m "PyDesk Snap v1.0.0"
+git tag -a v1.4.0-preview.1 -m "PyDesk Snap v1.4.0-preview.1"
 git push -u origin main
-git push origin v1.0.0
+git push origin v1.4.0-preview.1
 ```
 
 如果不使用命令行，可用 GitHub Desktop 将项目根目录建为本地仓库并发布，确认包括 .gitignore、.gitattributes 和 .github 隐藏目录。不要上传包含 releases 的外层目录。
 
 ## 3. 创建一条 Release，挂三个版本包
 
-在 GitHub 的 Releases 中新建草稿，选择 `v1.0.0` 标签。标题填写 `PyDesk Snap v1.0.0`，正文使用 [发布说明](RELEASE-NOTES-v1.0.0.md)。将三个版本 ZIP 和 SHA256SUMS.txt 一起拖入附件区，先保存草稿，检查下载包名称和版本号，再决定是否公开发布。不要用 GitHub 自动生成的 Source code 附件替代这三个用户包。
+在 GitHub 的 Releases 中新建草稿，选择 `v1.4.0-preview.1` 标签。标题填写 `PyDesk Snap v1.4.0-preview.1`，正文使用 [发布说明](RELEASE-NOTES-v1.4.0-preview.1.md)。将三个版本 ZIP 和 SHA256SUMS.txt 一起拖入附件区，先保存草稿，检查下载包名称和版本号，再决定是否公开发布。不要用 GitHub 自动生成的 Source code 附件替代这三个用户包。
 
 也可使用已登录的 GitHub CLI 创建草稿。请先完成标签推送，并确认当前仓库和远端正确。
 
 ```powershell
-gh release create v1.0.0 --draft --verify-tag --title "PyDesk Snap v1.0.0" --notes-file docs/RELEASE-NOTES-v1.0.0.md dist/PyDeskSnap-v1.0.0-Offline.zip dist/PyDeskSnap-v1.0.0-Local.zip dist/PyDeskSnap-v1.0.0-AI.zip dist/SHA256SUMS.txt
+gh release create v1.4.0-preview.1 --prerelease --draft --verify-tag --title "PyDesk Snap v1.4.0-preview.1" --notes-file docs/RELEASE-NOTES-v1.4.0-preview.1.md dist/PyDeskSnap-v1.4.0-preview.1-Offline.zip dist/PyDeskSnap-v1.4.0-preview.1-Local.zip dist/PyDeskSnap-v1.4.0-preview.1-AI.zip dist/SHA256SUMS.txt
 ```
 
 参考 [GitHub Releases 管理](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository) 与 [gh release create](https://cli.github.com/manual/gh_release_create)。
 
 ## 4. 以后更新
 
-先更新 VERSION、CHANGELOG、发布说明和下载包名。MCP 工具版本在 python_lite_mcp.py 的 serverInfo 中单独维护。重新构建并测试，提交后使用新标签。工作流只做构建与测试，不会替你公开仓库或发布 Release。
+更新中英文文档及三个版本的入门说明。先更新 VERSION、CHANGELOG、发布说明和下载包名。MCP 工具版本在 python_lite_mcp.py 的 serverInfo 中单独维护。重新构建并测试，提交后使用新标签。工作流只做构建与测试，不会替你公开仓库或发布 Release。
 
-仓库简介建议填写“轻量 Python 编辑与截图工具。支持离线 HTML、本机交互运行、长截图与 MCP，适合机房、课堂演示和实验报告。” 推荐主题为 `python`、`code-screenshot`、`offline`、`mcp`、`education`。
+仓库简介建议填写“用浏览器整理代码、模拟输出和终端记录。支持 24 个工作区、长截图、Python 本机运行和 MCP 协作。” 推荐主题为 `python`、`code-screenshot`、`offline`、`mcp`、`education`。
+
+## 可选的 MCP 浏览器回归测试
+
+开发机安装 Playwright 和 Chrome 后，在构建完成的源码根目录运行 python tests/browser_mcp.py。测试用临时目录和独立的无头浏览器，覆盖 24 个工作区、截图尺寸、导出内容、冲突检测和取消运行申请。测试不会批准代码执行。这些依赖不进入分发包。
+
+新增工作区的交互、缩放、长图和分图可用 python tests/browser_ide.py 、python tests/browser_notebook.py 和 python tests/browser_languages.py 验证。

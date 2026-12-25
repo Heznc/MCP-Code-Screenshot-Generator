@@ -1,0 +1,33 @@
+header #pyApp{min-height:0;padding:0;position:relative;cursor:pointer}
+#pyApp:after{content:"";position:absolute;inset:-7px;border-radius:4px}
+#pyApp:is(:hover,[aria-expanded=true]):after{background:#ffffff13;box-shadow:0 0 0 1px #ffffff24}
+#vm{position:fixed;inset:0;z-index:550;display:flex;background:#191b1f;color:#dfe1e5;user-select:none}
+#vmStage{min-width:0;min-height:0;overflow:auto;flex:1;display:flex;position:relative;scrollbar-color:#777 #ddd}
+#vmView{position:relative;flex:none;margin:auto}
+#vmScreen{display:block;width:100%;height:100%;touch-action:none}
+#vmInput{position:absolute;opacity:0;width:1px;height:1px;min-width:0;min-height:0;padding:0;border:none;resize:none;pointer-events:none;overflow:hidden}
+.vmHit{position:absolute;min-height:0;padding:0;border-radius:1px;background:transparent}
+.vmHit:is(:hover,[aria-expanded=true]){background:#2989eb22;box-shadow:inset 0 0 0 1px #2281db50}
+.vmMenu{position:fixed;z-index:580;width:216px;max-width:calc(100vw - 8px);max-height:calc(100dvh - 8px);overflow:auto;padding:4px;border:1px solid #b8b8b8;border-radius:3px;background:#fafafa;color:#202020;box-shadow:1px 4px 12px #0003;font:13px "Segoe UI","Microsoft YaHei UI",sans-serif;color-scheme:light;user-select:none}
+.vmMenu button,.vmMenu label{width:100%;display:flex;align-items:center;text-align:left;justify-content:start;gap:8px;min-height:30px;padding:3px 10px 3px 26px;border-radius:2px;position:relative}
+.vmMenu button[aria-pressed=true]:before{content:"✓";position:absolute;left:7px;color:#1670b7}
+.vmMenu button:disabled{opacity:.46;cursor:default}
+.vmMenu button:enabled:hover,.vmMenu button:focus-visible{background:#d9ebfc;outline:none}
+.vmMenu small{display:block;color:#60666c;font-size:12px;margin-left:auto}
+.vmMenu hr{border:0;border-top:1px solid #dedede;margin:4px 6px}
+.vmMenu select{margin-left:auto;width:auto;background:white;border:1px solid #ccc;padding:3px}
+.vmMenu p,#vmGeometry{line-height:1.6;margin:6px 10px}
+#vmHelpMenu{width:268px}
+#workspaceList{width:162px}
+#workspaceList.dark{background:#2b2d30;color:#e6e8ed;border:1px solid #505357;border-radius:8px;box-shadow:0 5px 18px #0006}
+#workspaceList.dark button{border-radius:5px}
+#workspaceList.dark button:is(:hover,:focus-visible){background:#35496e}
+#workspaceList.dark button:before{color:#86b2ff}
+#vmSettings{max-height:95dvh}
+#vmApp:after{content:"";position:absolute;inset:0;min-width:24px;min-height:19px}
+#vmApp{z-index:1}
+#vmSettings p{color:#b8bdc7;line-height:1.6;font-size:13px;margin:0}
+#vmSettings h2{margin:0}
+#vmReset{color:#ffaaa6}
+
+#vmBar .vmNative{font:var(--vmFont,13px) "Segoe UI","Microsoft YaHei UI",sans-serif;color:#0a0a0a;letter-spacing:normal}

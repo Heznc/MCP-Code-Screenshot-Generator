@@ -20,3 +20,11 @@
 ## 使用边界
 
 仅支持平铺的 .py 文件，第三方依赖需要在运行环境中已安装。模拟输出会标明来源。运行器没有系统级沙箱，只执行可信代码。共享电脑上请导出源码并清除草稿。
+
+## English · Original v1.0.0 release
+
+Use Offline to edit and capture Python source in a browser. Local adds interactive runs with Python 3.9+. AI includes Local and a temporary workspace with 12 MCP tools in the original release.
+
+Extract the ZIP and read README.md. On Windows, start Local with Start-Python.cmd. Import examples/main.py and examples/summary.py, select main.py and press Shift+F10. Enter 59 60 61 to obtain an average of 60.0 with two of three scores passing. Click the camera to save an image.
+
+Only flat Python projects are supported. External dependencies must already be installed. Simulated output remains labeled. Run trusted files only and clear drafts before leaving a shared computer.

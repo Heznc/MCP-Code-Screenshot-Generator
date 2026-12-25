@@ -46,7 +46,7 @@ async function launch(){
         if(event.error)throw Error(event.error);
         if(event.id){
           jobId=event.id;put('actual',event.cmd);showLive(true);
-          $('line').focus({preventScroll:true});
+          if($('vm').hidden&&$('ide').hidden)$('line').focus({preventScroll:true});
           if(stopping)stopRun();
         }
         if(event.text){
@@ -79,7 +79,7 @@ $('stdin').onsubmit=async ev=>{
   const text=$('line').value;
   $('line').value='';append(text+'\n','typed');
   try{await api('input',{id:jobId,text})}catch(err){status(err.message)}
-  if(busy)$('line').focus()
+  if(busy&&$('vm').hidden&&$('ide').hidden)$('line').focus()
 };
 $('denyRun').onclick=()=>$('review').close('no');
 $('allowRun').onclick=()=>$('review').close('yes');

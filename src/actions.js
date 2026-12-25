@@ -23,6 +23,7 @@ save:()=>{const a=document.createElement('a');a.download=file().name;a.href=URL.
 $('sideLoad').onclick=()=>picker.click();
 document.querySelectorAll('[data-act]').forEach(b=>{b.onclick=actions[b.dataset.act];if(b.title)b.setAttribute('aria-label',b.title)});
 document.addEventListener('keydown',e=>{
+if(!$('vm').hidden||!$('ide').hidden)return;
 if(document.querySelector('dialog[open]'))return;
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){e.preventDefault();search();return}
 if(e.ctrlKey&&e.key==='F2'){e.preventDefault();stopRun();return}

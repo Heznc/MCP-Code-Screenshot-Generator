@@ -1,0 +1,285 @@
+
+#ide{position:fixed;inset:0;z-index:540}
+#workspaceList{width:202px}
+#workspaceList button{min-height:32px;gap:10px}
+#workspaceList button svg{width:18px;height:18px}
+#idePopup{width:235px}
+#idePopup.dark{background:#25262a;color:#dadde3;border:1px solid #474950;border-radius:6px}
+#idePopup.dark button:hover,#idePopup.dark button:focus-visible{background:#34517c}
+#idePopup.dark hr{border-color:#494a50}
+#ideSettings{width:min(94vw,545px);max-height:95vh}
+#ideResult{font:14px/1.45 var(--mono);background:#1d1e21;border-radius:4px;border:1px solid #55575e;resize:vertical;padding:7px}
+#ideSetup>div:not(.row){line-height:1.6;color:#bec1c8}
+#ideClear{color:#fb969f}
+.ix{--border:#b4b4b4;--chrome:#f0f0f0;--text:#121212;--low:#616161;--paper:white;--panelbg:#fff;--sel:#cce8ff;--hover:#dfedfc;--bar:#e8e8e8;--ink:#141414;--hl:#e8f2fe;--gut:#f1f1f1;--numink:#646464;--kw:#0000ae;--str:#900000;--comment:#398538;--def:#111;--lit:#123ab6;--meta:#007661;--ixSize:14px;--ixLine:1.36;--ixMono:Consolas,"Cascadia Mono","Microsoft YaHei UI",monospace;color-scheme:light;font:13px "Segoe UI","Microsoft YaHei UI",sans-serif;background:var(--chrome);color:var(--text);display:flex;flex-direction:column;min-width:0;overflow:hidden;user-select:none}
+.ix.dark{color-scheme:dark;--ixLine:1.5}
+.ix button{border-radius:1px;min-height:0;font:inherit;gap:5px;padding:0 6px;min-width:0;color:inherit;flex:none}
+.ix button:hover{background:var(--hover)}
+.ix button svg{width:16px;height:16px}
+.ix .ixTool,.ix .ixLogo{height:26px;width:26px;padding:0}
+.ix .ixLogo{width:30px}
+.ix .ixLogo svg{width:18px;height:18px}
+.ix .ixGreen{color:#57b956}
+.ix .ixSep{height:18px;width:1px;background:var(--border);margin:0 5px;flex:none}
+.ixTitle,.ixMenus,.ixBar,.ixFoot,.ixTreeHead,.ixSub,.ixTabs,.ixTab,.ixPanels,.ixFold,.ixWin,.ixCrumbs,.ixLeft,.ixNav,.ixTreeFoot,.ixLogHead{display:flex;align-items:center;flex:none;white-space:nowrap;overflow:hidden}
+.ixTitle{height:31px;background:white;color:#141414;padding:0 0 0 2px}
+.ixCaption{overflow:hidden;text-overflow:ellipsis}
+.ix .ixWin{margin-left:8px;height:100%}
+.ix .ixWin button{width:43px;height:100%}
+.ix .ixWin button:hover{background:#8883}
+.ix .ixWin button:last-child:hover{color:white;background:#c42b1c}
+.ix .ixWin svg{width:15px;height:15px}
+.ixMenus{height:22px;background:#fff;border-bottom:1px solid #d0d0d0}
+.ixMenus button,.ixTitle .ixMenuItem{height:100%;padding:0 7px}
+.ixBar{height:31px;background:linear-gradient(#fafafa,#ececec);border-bottom:1px solid #c9c9c9;padding:0 5px}
+.ixBar:before{content:"";background:radial-gradient(#aaa 1px,transparent 1px) 0 0/3px 3px;width:5px;height:15px;margin-right:3px;flex:none}
+.ixBar .ixTool svg{width:17px;height:17px;stroke-width:1.8}
+.ixBar .ixTool{height:24px;width:25px}
+.ix .ixDropBox{background:white;color:#111;border:1px solid #acacac;min-width:124px;margin:0 7px;height:22px;text-align:left;max-width:248px;overflow:hidden}
+.ixDrop{font-size:10px;margin-right:1px}
+.ixBar .ixTool:hover{box-shadow:inset 0 0 0 1px #8cbae1}
+.ixBar .ixTool svg{filter:drop-shadow(0 1px white)}
+.ixBar .ink-play svg,.ixBar .ink-stop svg,.ixBar .ink-folder svg,.ixBar .ink-build svg,.ixBar .ink-gear svg{fill:currentColor;fill-opacity:.65}
+.ixBar .ink-save svg,.ixBar .ink-fileplus svg,.ixBar .ink-copy svg{fill:currentColor;fill-opacity:.16}
+.ixBar .ink-replay{color:#1c9974}
+.ix .ixCompact{display:none}
+.ixWork,.ixUpper,.ixStack,.ixMid,.ixConsole,.ixBottom,.ixOutline,.ixTree,.ixRail,.ixRunTools,.ixEditor,.ixScroll{display:flex;min-width:0;min-height:0;overflow:hidden}
+.ixWork,.ixStack,.ixMid,.ixUpper,.ixEditor,.ixConsole,.ixScroll{flex:1}
+.ixStack,.ixMid,.ixTree,.ixBottom,.ixOutline,.ixRail,.ixRunTools{flex-direction:column}
+.ixMid{position:relative;background:var(--paper)}
+.ixTree{width:clamp(120px,var(--ixSide),46%);background:var(--panelbg);overflow:auto;flex:none}
+.ixTreeHead,.ixLogHead{height:25px;background:var(--bar);padding:0 4px 0 8px;border-bottom:1px solid var(--border);gap:5px}
+.ixTreeHead button svg,.ixLogHead button svg{width:13px;height:13px}
+.ixSub{height:26px;background:var(--chrome);border-bottom:1px solid var(--border)}
+.ixSub button{height:100%;border-right:1px solid var(--border)}
+.ixSub button:first-child{background:var(--paper)}
+.ix .ixNode,.ix .ixFold{width:100%;min-height:21px;overflow:hidden;justify-content:flex-start;gap:4px;padding:0 5px;border-radius:0;height:21px;flex:none;text-align:left}
+.ixNode svg{width:15px!important;height:15px!important}
+.ix .depth1{padding-left:21px}.ix .depth2{padding-left:39px}.ix .depth3{padding-left:55px}.ix .depth4{padding-left:72px}
+.ix .ixChosen{background:var(--sel)}
+.ixLetter{color:#3073be;font:bold 13px Consolas;display:inline-block;letter-spacing:-1px}
+.ixRound{display:inline-grid;place-items:center;flex:none;font:11px Arial;color:#0a552b;border-radius:50%;background:#afe0a6;border:1px solid #449836;width:15px;height:15px}
+.ixWeak{color:var(--low);font-size:12px}
+.ixV,.ixH{flex:none;cursor:col-resize;width:5px;position:relative;touch-action:none;background:var(--chrome);border-inline:1px solid var(--border)}
+.ixH{width:auto;height:5px;cursor:row-resize;border:0;border-block:1px solid var(--border)}
+.ixV:hover,.ixH:hover{background:#498ce5}
+.ixV:after,.ixH:after{content:"";position:absolute;inset:-2px;z-index:4}
+.ixOutline{flex:none;width:clamp(135px,17vw,320px);background:var(--panelbg);border-left:4px solid var(--chrome);box-shadow:inset 1px 0 var(--border)}
+.ixSymbols{overflow:auto;padding-top:4px}
+.ixTabs{height:28px;background:var(--bar);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.ixTab{max-width:290px;height:100%;border-right:1px solid var(--border);padding-left:2px}
+.ixTab button:first-child{overflow:hidden;height:100%;flex:0 1 auto;justify-content:flex-start}
+.ixTab.selected,.ixPanels .selected{background:var(--paper);color:var(--text)}
+.ix .ixX{width:20px;height:20px;padding:0;margin-right:3px}
+.ix .ixX svg{width:13px;height:13px}
+.ixEditor{position:relative}
+.ix .CodeMirror{position:absolute;inset:0;height:auto;cursor:text;user-select:text}
+.ix .CodeMirror,.ix .shotCode,.ix .shotOut,.ixScroll,.ix .ixOut{font:var(--ixSize)/var(--ixLine) var(--ixMono);background:var(--paper);color:var(--ink);letter-spacing:0;tab-size:4}
+.ix .CodeMirror-gutters{background:var(--gut);border-color:var(--border)}
+.ix .CodeMirror-linenumber{width:auto;min-width:28px;font:inherit;padding:0 11px 0 5px;color:var(--numink)}
+.ix .CodeMirror-activeline-gutter .CodeMirror-linenumber,.ix .shotRow.active .shotNum{color:var(--ink)}
+.ix .CodeMirror-activeline-background,.ix .CodeMirror-activeline-gutter,.ix .shotRow.active{background:var(--hl)}
+.ix .CodeMirror-cursor{border-left:1.5px solid var(--ink)}
+.ix .CodeMirror div.CodeMirror-selected{background:var(--sel)}
+.ix .CodeMirror-lines{padding:2px 0 6px}
+.ix .CodeMirror pre.CodeMirror-line,.ix .CodeMirror pre.CodeMirror-line-like{padding:0 5px}
+.ix .cm-keyword,.ix .cm-type,.ix .cm-variable-3,.ix .cm-builtin{color:var(--kw)}
+.ix .cm-string,.ix .cm-string-2{color:var(--str)}
+.ix .cm-number,.ix .cm-atom{color:var(--lit)}
+.ix .cm-meta{color:var(--meta)}
+.ix .cm-comment{color:var(--comment)}
+.ix .cm-def{color:var(--def)}
+.ixFind{display:flex;align-items:center;gap:4px;background:var(--chrome);padding:5px 7px;position:absolute;top:42px;right:12px;z-index:8;border:1px solid var(--border);box-shadow:0 2px 8px #0003;max-width:95%}
+.ixFind input{color:var(--text);background:var(--paper);border:1px solid var(--border);border-radius:2px}
+.ixFind span{white-space:nowrap;flex:none}
+.ixBottom{height:clamp(72px,var(--ixBottom),55%);background:var(--paper);flex:none}
+.ixPanels{height:27px;background:var(--bar);overflow:auto;scrollbar-width:none;border-bottom:1px solid var(--border)}
+.ixPanels button{height:100%;padding:0 9px;border-right:1px solid var(--border)}
+.ixPanels .ixTool{height:23px;border:none}
+.ixScroll{display:block;overflow:auto;padding:5px 8px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.ixCmd,.ixEnd{min-height:0;color:inherit;overflow-wrap:anywhere}
+.ix .ixOut{display:block;resize:none;padding:0;margin:0;color:inherit;background:transparent;overflow:hidden;border:0;width:100%;outline:none!important;white-space:pre-wrap;min-height:1.45em;cursor:text;overflow-wrap:anywhere}
+.ix .ixError{color:#dd3737}
+.ixFoot{height:23px;background:var(--chrome);border-top:1px solid var(--border);padding:0 7px;gap:13px;font-size:12px}
+.ixFoot span,.ixFoot .ixSim{border-left:1px solid var(--border);padding-left:12px;flex:none}
+.ixLeft{gap:5px;flex:0 1 auto;min-width:0;text-overflow:ellipsis}
+.ix .ixSim{font-size:12px;color:var(--low)}
+.ix ::-webkit-scrollbar-thumb{background:#9996}
+.ix ::-webkit-scrollbar{width:12px;height:12px}
+
+.ix.vscode{--border:#2b2b2b;--chrome:#181818;--paper:#1f1f1f;--panelbg:#181818;--bar:#181818;--gut:#1f1f1f;--ink:#d4d4d4;--numink:#858585;--text:#ccc;--low:#a3a3a3;--hover:#2b2b2d;--sel:#264f78;--hl:#272727;--kw:#569cd6;--str:#ce9178;--comment:#6a9955;--def:#dcdcaa;--lit:#b5cea8;--meta:#c586c0}
+.ix.idea{--border:#393b40;--chrome:#2b2d30;--paper:#1e1f22;--panelbg:#2b2d30;--bar:#1e1f22;--gut:#1e1f22;--ink:#bcbec4;--numink:#555c67;--text:#dfe1e5;--low:#9297a0;--hover:#45484d;--sel:#354a73;--hl:#25272c;--kw:#cf8e6d;--str:#6aab73;--comment:#848b95;--def:#56a8f5;--lit:#2aacb8;--meta:#b3ae60;--ixMono:"JetBrains Mono",Consolas,monospace;--ixLine:1.57}
+.ix.dark .ixTitle{background:var(--chrome);height:35px;color:var(--text);border-bottom:1px solid var(--border)}
+.ix.dark .ixLogo{width:35px}
+.ix.dark .ixLogo svg{width:19px;height:19px}
+.ix.dark .ixTool,.ix.dark .ixX{border-radius:4px}
+.ix.dark .ixTitle .ixMenuItem{padding:0 7px}
+.ix.dark .ixCenter{border:1px solid #484848;background:#242424;border-radius:6px;height:24px;width:29%;max-width:550px;margin:0 10px;font-size:12px}
+.ixCenter svg{width:14px!important;height:14px!important}
+.ixRail{width:48px;flex:none;align-items:center;border-right:1px solid var(--border);color:#898989}
+.ix .ixRail button{height:48px;width:100%;border-radius:0}
+.ix .ixRail .ixOn{color:#fff;box-shadow:inset 2px 0 #0078d4}
+.ix .ixRail button:hover{color:white;background:none}
+.ix .ixRail svg{width:25px;height:25px;stroke-width:1.4}
+.ix.dark .ixTreeHead{font:11px 'Segoe UI';height:36px;background:var(--panelbg);border:none;padding:0 10px 0 19px}
+.ix.dark .ixNode{height:22px;min-height:22px;font-size:13px}
+.ix.vscode .ixProject,.ix.vscode .ixFold{font-size:11px;font-weight:700}
+.ix.vscode .ixFold{border-top:1px solid var(--border);height:23px}
+.ix.vscode .ixNode.depth1{padding-left:22px}
+.ix.vscode .ixChosen{background:#37373d}
+.ix.dark .ixTabs{height:35px}
+.ix.vscode .ixTab{height:100%;color:#9d9d9d;padding:0 3px 0 6px}
+.ix.vscode .ixTab.selected{border-top:1px solid #0078d4;color:#fff}
+.ixCrumbs{height:23px;padding:0 15px;gap:4px;color:#b6b6b6;font-size:13px}
+.ix.dark .CodeMirror-linenumber{padding-right:21px;min-width:34px}
+.ix.vscode .CodeMirror-gutters{border:none}
+.ix.vscode .cm-variable,.ix.vscode .cm-def,.ix.vscode .cm-property{color:#9cdcfe}
+.ix.vscode .cm-def{color:#dcdcaa}
+.ix.vscode .cm-pyclass{color:#4ec9b0}
+.ix.vscode .ixV,.ix.vscode .ixH{width:1px;background:var(--border);border:none}
+.ix.vscode .ixH{height:1px;width:auto}
+.ix.vscode .ixPanels{height:36px;gap:14px;background:var(--paper);padding:0 15px;border:0;color:#a1a1a1}
+.ix.vscode .ixPanels button{height:28px;font:11px 'Segoe UI';border:none;padding:0}
+.ix.vscode .ixPanels .selected{color:white;border-bottom:1px solid #0078d4}
+.ix.vscode .ixPanels .ixTool{width:18px}
+.ix.vscode .ixScroll{padding:4px 18px}
+.ix.vscode .ixFoot{height:23px;gap:16px}
+.ix.dark .ixFoot span,.ix.dark .ixSim{border:0;padding:0}
+.ix.vscode .ixFoot:before{content:'><';display:grid;place-items:center;background:#0078d4;color:white;letter-spacing:-2px;font:15px Consolas;height:100%;width:34px;margin-left:-7px}
+.ix.idea .ixTitle{height:42px;background:linear-gradient(110deg,#283e50,#2b2d30 37%);padding-left:4px;gap:5px;border-color:#141517}
+.ix.idea .ixBadge{background:#387792;color:white;border-radius:4px;width:20px;height:20px;line-height:20px}
+.ix.idea .ixRail{width:40px;border-color:#18191b;gap:7px;padding:6px 0;color:#b7bcc2}
+.ix.idea .ixRail .ixTool,.ix.idea .ixRail .ixOn{width:30px;height:30px;border-radius:5px;box-shadow:none}
+.ix.idea .ixRail .ixTool:hover,.ix.idea .ixRail .ixOn{background:#46494d}
+.ix.idea .ixRail svg{width:19px;height:19px}
+.ix.idea .ixRight{border-left:1px solid #1b1c1f}
+.ix.idea .ixTree{padding:0 10px 4px}
+.ix.idea .ixTreeHead{height:40px;font:600 13px 'Segoe UI';padding:0 2px}
+.ix.idea .ixNode{height:24px;min-height:24px;border-radius:4px}
+.ix.idea .ixChosen{background:#42454a}
+.ix.idea .ixRound{background:#293f58;border-color:#548af7;color:#67a6ed}
+.ix.idea .ixTab{height:100%;border:0;padding:0 4px}
+.ix.idea .ixTab.selected{box-shadow:inset 0 -3px #3574f0}
+.ix.idea .ixTabs{height:41px}
+.ix.idea .ixV,.ix.idea .ixH{background:#17181a;border:0;width:1px}
+.ix.idea .ixH{height:1px;width:auto}
+.ix.idea .CodeMirror-linenumber{font-size:12px;padding-right:33px}
+.ix.idea .ixPanels{height:39px;background:var(--chrome);gap:5px;padding:0 6px}
+.ix.idea .ixPanels button{border:0}
+.ix.idea .ixPanels .selected{box-shadow:inset 0 -2px #557ab1;background:none}
+.ix.idea .ixRunTools{background:var(--chrome);width:39px;flex:none;align-items:center;padding:8px 0;gap:7px}
+.ix.idea .ixScroll{padding:5px 12px}
+.ix.idea .ixEnd{margin-top:1.5em}
+.ix.idea .ixFoot{height:26px;color:#bfc4cd}
+.ix.eclipse{--chrome:#e3e5e8;--bar:#e4e8ec;--border:#b6b9be;--gut:#fff;--numink:#777;--hl:#e8f2fe;--kw:#7f0055;--str:#2a00ff;--lit:#151515;--comment:#3f7f5f;--def:#111;--sel:#cce8ff;--ixLine:1.3}
+.ix.eclipse .ixWork{padding:3px}
+.ix.eclipse .ixTreeHead,.ix.eclipse .ixTabs,.ix.eclipse .ixPanels{height:29px;background:linear-gradient(#e9edf1,#d7dfe7);border-radius:4px 4px 0 0;border-bottom:2px solid #b6cfeb}
+.ix.eclipse .ixTreeHead{background:linear-gradient(100deg,white 55%,#e2e6e9 55%)}
+.ix.eclipse .ixPanels{background:#f2f4f5}
+.ix.eclipse .ixTree,.ix.eclipse .ixOutline,.ix.eclipse .ixMid,.ix.eclipse .ixBottom{border:1px solid var(--border);border-radius:4px}
+.ix.eclipse .ixH,.ix.eclipse .ixV{border:0}
+.ix.eclipse .ixOutline{margin-left:4px}
+.ix.eclipse .ixTab.selected{background:linear-gradient(#f9fcff,#b9d3f3);border-radius:4px 10px 0 0;padding-right:11px}
+.ix.eclipse .ixPanels .selected{background:white;border-top:2px solid #5297d0}
+.ix.eclipse .ixPanels button{border:0}
+.ix.eclipse .cm-keyword,.ix.eclipse .cm-type,.ix.codeblocks .cm-keyword,.ix.codeblocks .cm-type,.ix.devcpp .cm-keyword,.ix.devcpp .cm-type{font-weight:bold}
+.ix.eclipse .ixCmd{font:12px 'Segoe UI';border-bottom:1px solid #ddd;margin-bottom:4px}
+.ix.eclipse .ixBar .ixDropBox{display:none}
+.ix.codeblocks{--chrome:#f0f0f0;--bar:#eee;--border:#b9b9b9;--gut:#eee;--numink:#777;--hl:#fffed8;--kw:#0000ff;--str:#0000df;--lit:#bd00ba;--meta:#008000;--comment:#888;--ixLine:1.28}
+.ix.codeblocks .ixTreeHead,.ixLogHead{background:linear-gradient(#f4f7fb,#c9d9ec);height:21px;font-size:12px}
+.ix.codeblocks .ixTreeHead{margin-bottom:3px}
+.ix.codeblocks .ixTab.selected,.ix.codeblocks .ixPanels .selected{border-top:2px solid #f39d36}
+.ix.codeblocks .ixProject{font-weight:bold}
+.ix.codeblocks .ixBar2{height:27px}
+.ix.codeblocks .ixBar2 .ixDropBox{width:27%;max-width:360px}
+.ix.codeblocks .ixCmd,.ix.devcpp .ixCmd{color:#335b97;margin-bottom:4px}
+.ix.codeblocks .ixEnd,.ix.devcpp .ixEnd{color:#607076;margin-top:7px}
+.ix.devcpp{--chrome:#f0f0f0;--bar:#efefef;--border:#aaa;--gut:#f0f0f0;--numink:#252525;--hl:#cfe9ff;--kw:#000;--str:#0000ff;--lit:#0000da;--meta:#007c00;--comment:#16599d;--ixLine:1.32}
+.ix.devcpp .ixBar{height:29px}
+.ix.devcpp .ixBar2 .ixDropBox{width:30%;max-width:380px}
+.ix.devcpp .ixTreeHead{display:none}
+.ix.devcpp .ixTab.selected,.ix.devcpp .ixSub button:first-child{border:1px solid #a0a0a0;border-bottom:0;border-radius:3px 3px 0 0}
+.ix.devcpp .ixBottom{flex-direction:column-reverse}
+.ix.devcpp .ixPanels{border-top:1px solid var(--border)}
+.ix.devcpp .ixPanels button{font-size:12px;padding:0 14px}
+.ix.devcpp .ixFoot{height:22px}
+.ix.devcpp .cm-meta{font-weight:bold}
+.ix.devcpp .CodeMirror-linenumber{padding-right:14px}
+.ix.devcpp .CodeMirror-gutters{border-right:2px groove #eee}
+.ix .shotCode,.ix .shotOut{line-height:var(--lh)}
+.ix .shotCode:before{display:none}
+.ix .shotNum{font-size:inherit;background:var(--gut);color:var(--numink);text-align:right;padding:0 12px 0 3px;border-right:1px solid var(--border)}
+.ix .shotText{padding:0 9px 0 6px}
+.ix .shotDivider{background:var(--chrome);color:var(--text);border-block:1px solid var(--border)}
+.ix .ixLabel{font:12px 'Segoe UI','Microsoft YaHei UI';text-align:right;color:var(--low);margin-top:9px}
+.ixWhole .ixWork,.ixWhole .ixUpper,.ixWhole .ixStack,.ixWhole .ixMid,.ixWhole .ixEditor,.ixWhole .ixBottom,.ixWhole .ixConsole,.ixWhole .ixScroll{overflow:visible;min-height:auto}
+.ixWhole .ixWork,.ixWhole .ixUpper,.ixWhole .ixEditor{flex:1 0 auto}
+.ixWhole .ixEditor{display:block;min-height:245px}
+.ixWhole .ixBottom{height:auto}
+.ixWhole .ixScroll{padding:0}
+.ixWhole .shotOut{padding:7px 13px 14px}
+.ixWhole .ixRunTools,.ixWhole .ixRail{overflow:hidden}
+.ixWhole .ixTree,.ixWhole .ixOutline{overflow:hidden}
+@media(max-width:1080px){.vscode .ixTitle .ixMenuItem:nth-of-type(n+6),.ixNav,.ixOptional{display:none}.ix .ixCompact{display:inline-flex}.ix.vscode .ixPanels{gap:9px}.ix.vscode .ixPanels button:nth-child(5){display:none}}
+@media(max-width:850px){.ix .ixWin,.ix .ixMenuItem:nth-of-type(n+9),.ix .ixBar .ixTool:nth-of-type(n+9):not([data-ix=shot],[data-ix=gear],[data-ix=show]),.ixBar .ixDrop{display:none}.ix .ixBar .ixDropBox{min-width:90px;max-width:145px}.ix.idea .ixRight{display:none}.ix .ixPanels button{padding-inline:5px}.ix .ixPos{font-size:11px}.ix .ixOutline{width:136px}}
+@media(max-width:660px){.ix:not(.ixWhole) .ixTree,.ix:not(.ixWhole) .ixOutline{position:absolute;z-index:8;top:0;bottom:0;width:min(76vw,265px);box-shadow:0 3px 12px #0004}.ix .ixOutline{right:0}.ixUpper,.ixStack,.ixWork{position:relative}.ix .ixV,.ix .ixMenuItem:nth-of-type(n+5),.ix .ixBar .ixDropBox,.ix .ixTitle .ixMenuItem,.ix .ixTitle [data-ix=outline],.ix .ixTitle [data-ix=tree],.ix .ixBar2,.ix .ixBar .ixTool:nth-of-type(n+6):not([data-ix=shot],[data-ix=gear],[data-ix=show]),.ix .ixBar .ixSep,.ix .ixTitle .ixSep,.ix.idea .ixTitle [data-ix=show]:nth-child(n+7),.ix.idea .ixTitle [data-ix=more]:not(:nth-child(2)),.ix.idea .ixTitle [data-ix=search],.ix .ixTitle .ixBadge,.ix .ixPanels button:not(.selected,.ixTool):nth-child(n+3),.ix .ixFoot .ixLeft{display:none}.ix.dark .ixTitle{gap:0}.ix.idea .ixTitle [data-ix=gear]{max-width:24vw;overflow:hidden}.ix .ixPanels .ixTool{flex-shrink:0}.ixRail{width:34px}.ix .ixRail button{height:37px}.ix .ixRail svg{width:20px;height:20px}.ix .ixFoot{gap:7px}.ix .ixPanels{gap:4px;padding:0 3px}.ix .ixTitle .ixCenter{margin:0 2px}}
+
+.ix .ink-folder{color:#d4a333}.ix .ink-save{color:#4574b8}.ix .ink-fileplus{color:#318761}.ix .ink-undo{color:#3782b6}.ix .ink-redo{color:#448aba}.ix .ink-build{color:#b77c0f}.ix .ink-gear{color:#d8a100}.ix .ink-play{color:#159646}.ix .ink-bug{color:#267748}.ix .ink-search{color:#3766a3}.ix .ink-copy{color:#387ca4}.ix .ink-back{color:#d79619}.ix .ink-forward{color:#64a836}.ix .ink-stop{color:#c34330}.ix .ink-list{color:#587897}.ix .ink-term{color:#4e637c}.ix .ink-camera{color:#247494}.ix .ink-full{color:#496984}
+.ix .ixFoot .grow{border:0;flex:1;padding:0}
+.ix .ixDropBox .grow{flex:1}
+.ixMiniPC{display:grid;place-items:center;font:bold 9px Consolas;color:white;background:#111;border:1px solid #74ec8d;width:17px;height:17px}
+.ixMiniVM{background:transparent;border:2px solid #228ccc;width:12px;height:12px;margin:0 3px;border-radius:3px;position:relative}
+.ixMiniVM:after{content:'';position:absolute;border:2px solid orange;width:8px;height:8px;top:2px;left:-5px;border-radius:3px}
+.ix.vscode .ixEditor{margin-right:102px}
+.ixMap{position:absolute;top:61px;right:3px;width:96px;bottom:5px;overflow:hidden;cursor:pointer}
+.ixMap i{position:absolute;height:2px;opacity:.74;background:repeating-linear-gradient(90deg,#7b97bb 0 5px,#b2a98b 5px 11px,#a7c2d8 11px 19px,transparent 19px 21px)}
+.ixMap i:nth-child(3n){filter:hue-rotate(-30deg)}
+.ixMap:hover{background:#ffffff09}
+.ix .ixScroll .ixOut{font:inherit}
+.ix .ixTitle [data-ix=gear],.ix .ixTitle [data-ix=tree]{max-width:20vw;overflow:hidden;text-overflow:ellipsis}
+.ix .ixTitle .ixWin button{max-width:initial}
+.ix .ixTreeHead,.ix .ixTree .ixNode{flex-shrink:0}
+.ix.eclipse .ixNode{height:19px;min-height:19px}
+.ix.idea .ixNode.depth1 svg:last-child,.ix.idea .ixTreeHead svg{width:14px}
+.ix.eclipse .ixTreeHead{font-size:12px}
+.ix.devcpp .ixSub{height:27px}
+.ix.devcpp .ixBar{background:linear-gradient(#fdfdfd,#e8eaed)}
+.ix.devcpp .ixTree{background:#fcfcfc}
+.ix.devcpp .ixSub button{font-size:12px}
+.ix.devcpp .ixEditor{box-shadow:inset 1px 1px #999}
+.ix.devcpp .ixTab button{font-size:12px}
+.ix.devcpp .ixV{width:4px;background:#e7e7e7}
+.ix.devcpp .cm-string{color:#0000ff}
+.ix.devcpp .cm-comment{font-style:italic}
+.ix .ixTool .ixLetter{font-size:11px}
+.ix .ixV:hover,.ix .ixH:hover{background:#388ee9}
+.ix .ixTreeHead .ixTool{flex:none}
+.ix .ixTab:not(.selected) .ixX:not(:hover){opacity:.45}
+.ix .ixScroll{overflow-wrap:anywhere}
+.ix .shotText,.ix .shotOut{word-break:break-word}
+.ix.ideShot .ixMap{display:none}
+@media(max-width:930px){.ix.vscode .ixEditor{margin:0}.ixMap{display:none}}
+@media(max-width:550px){.ix .ixBar .ixTool:nth-of-type(n+4):not([data-ix=shot],[data-ix=gear],[data-ix=show]),.ix .ixTitle .ixWin,.ix .ixBar .ixTool[data-ix=show]~.ixTool[data-ix=show],.ix .ixBar .ixTool.ink-gear,.ix.eclipse .ixBar [data-ix=outline],.ix .ixBar .ixTool[data-ix=out]{display:none}.ix .ixPanels .selected{min-width:min-content}}
+
+.ix .CodeMirror-foldgutter{width:15px}
+.ix .CodeMirror-linenumber{padding-right:6px}
+.ix .CodeMirror-foldgutter-open,.ix .CodeMirror-foldgutter-folded{color:var(--numink);text-align:center}
+.ix .CodeMirror-foldgutter-open:after,.ix .CodeMirror-foldgutter-folded:after,.ix .ixFoldHint:after{content:'−';display:inline-block;vertical-align:middle;font:11px/9px Consolas;text-align:center;width:9px;height:9px;border:1px solid #8d959e;color:#646e75;background:#fff}
+.ix .CodeMirror-foldgutter-folded:after{content:'+'}
+.ix .shotNum{position:relative;padding-right:18px}
+.ix .ixFoldHint:after{position:absolute;right:2px;top:calc(50% - 5px)}
+.ix.eclipse .CodeMirror-foldgutter-open:after,.ix.eclipse .CodeMirror-foldgutter-folded:after,.ix.eclipse .ixFoldHint:after{border-radius:50%}
+.ix.dark .CodeMirror-foldgutter-open:after,.ix.dark .CodeMirror-foldgutter-folded:after,.ix.dark .ixFoldHint:after{background:none;border:0;color:var(--numink);content:'⌄';font:14px/9px 'Segoe UI'}
+.ix.dark .CodeMirror-foldgutter-folded:after{content:'›'}
+.ix.idea .CodeMirror-linenumber{padding-right:12px}
+.ix.idea .ixRound{font-family:Consolas}
+.ix .CodeMirror-foldmarker{color:var(--ink);text-shadow:none;border:1px solid var(--border)}
+.ix .ixTree,.ix .ixOutline{scrollbar-width:thin}
+.ix .ixBar .ink-save svg,.ix .ixBar .ink-fileplus svg,.ix .ixBar .ink-folder svg,.ix .ixBar .ink-play svg{fill-opacity:1}
+.ix .ixTab:not(.selected) .ixX:hover{opacity:1}
+.ix .ixWin .ixTool{flex:none}
+.ix .ixFoot>.grow{border:none}
+.ix .ixFoot>.ixSim{color:var(--low)}
+.ix.eclipse .ixTabs .ixTab,.ix.eclipse .ixPanels button{font-size:12px}
+.ix.eclipse .ixSymbols .ixNode.depth1{margin-left:7px;width:calc(100% - 7px)}
+.ix .ixBar .ixTool[data-ix=shot]{display:flex}

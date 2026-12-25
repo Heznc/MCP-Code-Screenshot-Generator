@@ -37,14 +37,17 @@ function validPyName(n){
 importButton.onclick=()=>picker.click();
 picker.onchange=()=>{const files=Array.from(picker.files);picker.value='';importFiles(files)};
 document.addEventListener('dragover',e=>{
+  if(!$('ide').hidden)return;
   if(e.dataTransfer.types.includes('Files')){e.preventDefault();e.dataTransfer.dropEffect='copy'}
 },true);
 document.addEventListener('drop',e=>{
+  if(!$('ide').hidden)return;
   if(e.dataTransfer.types.includes('Files')){
-    e.preventDefault();e.stopPropagation();importFiles(Array.from(e.dataTransfer.files))
+    e.preventDefault();e.stopPropagation();if(!$('vm').hidden){shotToast("请用虚拟机的“文件 → 导入”");return}importFiles(Array.from(e.dataTransfer.files))
   }
 },true);
 document.addEventListener('keydown',e=>{
+  if(!$('vm').hidden||!$('ide').hidden)return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='o'&&!document.querySelector('dialog[open]')){
     e.preventDefault();picker.click()
   }
@@ -52,6 +55,6 @@ document.addEventListener('keydown',e=>{
 $('resetDesk').onclick=()=>{
   if(busy||snapping)return shotToast('请等运行或截图结束。');
   if(!confirm('清除本工作区在当前浏览器里的全部草稿和模拟结果？请先导出要保留的文件。磁盘上的源码、下载和截图不会删除。'))return;
-  try{(aiMode?sessionStorage:localStorage).removeItem(key);location.reload()}
+  try{(aiMode?sessionStorage:localStorage).removeItem(key);(aiMode?sessionStorage:localStorage).removeItem(key+'.centos');location.reload()}
   catch{shotToast('无法清除。请在浏览器中清理此站点的数据。')}
 };

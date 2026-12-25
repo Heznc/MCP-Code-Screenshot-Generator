@@ -1,5 +1,6 @@
 """Run after python build.py. No browser, external service or extra package required."""
 import hashlib
+import posixpath
 import json
 import re
 import subprocess
@@ -37,7 +38,23 @@ class ReleaseTests(unittest.TestCase):
                     if f.endswith('.md'):
                         for target in re.findall(r'\]\(([^)]+)\)', z.read(top+f).decode()):
                             if not target.startswith(('https://','#')):
-                                self.assertIn(target,files)
+                                rel = posixpath.normpath(posixpath.join(posixpath.dirname(f), target.split('#')[0]))
+                                self.assertIn(rel, files, f'{f} links to missing {target}')
+
+    def test_bilingual_guides(self):
+        version = (ROOT/'VERSION').read_text('ascii').strip()
+        for edition in ('Offline', 'Local', 'AI'):
+            path = DIST / f'PyDeskSnap-v{version}-{edition}.zip'
+            with ZipFile(path) as z:
+                names = [n[len(path.stem)+1:] for n in z.namelist()]
+                for f in names:
+                    if f.endswith('.md') and not f.endswith('.en.md') and f != 'README.md':
+                        self.assertIn(f[:-3]+'.en.md', names)
+                self.assertIn('## English', z.read(path.stem+'/README.md').decode())
+        for p in [*ROOT.glob('*.md'), *ROOT.glob('docs/*.md'), *ROOT.glob('editions/*.md')]:
+            for target in re.findall(r'\]\(([^)]+)\)', p.read_text('utf-8-sig')):
+                if not target.startswith(('https://','#')):
+                    self.assertTrue((p.parent/target.split('#')[0]).is_file(), (str(p),target))
 
     def test_single_file(self):
         html=(ROOT/'Python-Demo.html').read_text(encoding='utf8')
@@ -64,8 +81,8 @@ class ReleaseTests(unittest.TestCase):
         result=[json.loads(line) for line in p.stdout.splitlines()]
         self.assertEqual([r['id'] for r in result],[1,2,3])
         tools={t['name'] for t in result[1]['result']['tools']}
-        self.assertEqual(len(tools),12)
-        self.assertTrue({'run_code','capture','set_mock_output','get_output'}<=tools)
+        self.assertEqual(len(tools),31)
+        self.assertTrue({'run_code','capture','set_mock_output','get_output','switch_workspace','configure_python','import_python','terminal_edit','terminal_command','terminal_window','terminal_vim','terminal_file','export_text'}<=tools)
 
 
 if __name__=='__main__':

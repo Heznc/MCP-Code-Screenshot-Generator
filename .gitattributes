@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
 *.png binary
+*.webp binary
 vendor/codemirror/** -text
 Python-Demo.html linguist-generated=true

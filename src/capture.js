@@ -2,14 +2,15 @@ const shotMenu=$('shotMenu'),shotScale=$('shotScale');
 function shotToast(message){const t=$('shotToast');t.textContent=message;t.hidden=false;clearTimeout(shotToast.timer);shotToast.timer=setTimeout(()=>t.hidden=true,3400)}
 function saveBlob(blob,name){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
-function sourceBlock(){
- const block=el('div','shotCode cm-s-idea'),cur=cm.getCursor().line;
- const mode=cm.getMode(),state=CodeMirror.startState(mode);
- cm.eachLine(line=>{
-  const index=cm.getLineNumber(line);
+function sourceBlock(cmOverride,first){
+ const editorInstance=cmOverride||cm;
+ const block=el('div','shotCode cm-s-idea'),cur=editorInstance.getCursor().line;
+ const mode=editorInstance.getMode(),state=CodeMirror.startState(mode);
+ editorInstance.eachLine(line=>{
+  const index=editorInstance.getLineNumber(line);
   const row=el('div','shotRow'+(cur===index?' active':''));
   const body=el('div','shotText');
-  row.append(el('div','shotNum',String(file().start+index)),body);
+  row.append(el('div','shotNum',String((first??file().start)+index)),body);
   const stream=new CodeMirror.StringStream(line.text,4);
   if(stream.eol()&&mode.blankLine)mode.blankLine(state);
   while(!stream.eol()){
@@ -77,26 +78,29 @@ function snapshot(kind){
   }
   if(out)root.append(out);
  }
+ return freezeShot(root,whole,kind,lh)
+}
+function freezeShot(root,whole,kind,lh,ix=false){
  const wrap=el('div');wrap.style.cssText='position:fixed;left:-50000px;top:0;pointer-events:none;visibility:hidden';
  wrap.setAttribute('aria-hidden','true');wrap.append(root);document.body.append(wrap);
  try{
   let w;
   if(whole){
-   w=Math.max(730,Math.min(innerWidth,2200));
+   w=Math.max(ix?960:730,Math.min(innerWidth,2200));
    root.style.width=w+'px';
-   const tabs=root.querySelector('#tabs'),a=tabs.querySelector('.selected');
+   const tabs=root.querySelector(ix?'.ixTabs':'#tabs'),a=tabs?.querySelector('.selected');
    if(a&&a.offsetLeft+a.offsetWidth>tabs.clientWidth){
     const shift=Math.max(0,a.getBoundingClientRect().right-tabs.getBoundingClientRect().right+8);
     if(shift>0)tabs.firstElementChild.style.marginLeft=-shift+'px'
    }
   }else{
-   root.style.width='max-content';
+   if(!root.style.width)root.style.width='max-content';
    w=Math.ceil(Math.min(1480,Math.max(kind==='code'?320:440,root.getBoundingClientRect().width+10)));
    root.style.width=w+'px'
   }
   const h=Math.ceil(root.getBoundingClientRect().height);
   // Preserve the screen's responsive toolbar while the export expands vertically.
-  const y0=root.getBoundingClientRect().top;const lines=Array.from(root.querySelectorAll('.shotRow,.shotDivider,.shotOut>div,.finish')).map(n=>Math.floor(n.getBoundingClientRect().top-y0));
+  const y0=root.getBoundingClientRect().top;const lines=Array.from(root.querySelectorAll('.shotRow,.shotDivider,.shotOut>div,.finish,.nbResult,.dbGrid tr')).map(n=>Math.floor(n.getBoundingClientRect().top-y0));
   const css=Array.from(document.styleSheets).flatMap(sheet=>Array.from(sheet.cssRules)).map(rule=>rule.media?(matchMedia(rule.conditionText).matches?Array.from(rule.cssRules,r=>r.cssText).join('\n'):''):rule.cssText).join('\n');
   const style=el('style','',css);root.prepend(style);
   const xml=new XMLSerializer().serializeToString(root).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'�');
@@ -139,20 +143,20 @@ function toggleShots(open){
  }
 }
 let snapping=false;
-async function makeShot(kind,forAI=false,scaleHint=0){
+async function makeShot(kind,forAI=false,scaleHint=0,ix=null){
  toggleShots(false);
  if(snapping)return;
- if(!$('live').hidden&&kind!=='code'&&(!aiState.signature||aiState.signature!==projectVersion()||!$('result').textContent)){
+ if(!ix&&!$('live').hidden&&kind!=='code'&&(!aiState.signature||aiState.signature!==projectVersion()||!$('result').textContent)){
    return shotToast('请先运行当前版本的代码，再截取本机结果。')
  }
- if(busy&&kind!=='code')return shotToast('程序仍在运行，请等输出完成或先停止。');
+ if(!ix&&busy&&kind!=='code')return shotToast('程序仍在运行，请等输出完成或先停止。');
  const labels={code:'代码',out:'运行结果',both:'代码与结果',whole:'完整界面',pair:'代码和结果分图'};
- const name=file().name.replace(/\.py$/i,'')||'Python',target=scaleHint||Number(shotScale.value);
- const live=!$('live').hidden;
+ const name=ix?ix.name:file().name.replace(/\.py$/i,'')||'Python',target=scaleHint||Number(shotScale.value);
+ const live=!ix&&!$('live').hidden;
  if(live&&kind!=='code'&&kind!=='out'&&lastFile!==file())return shotToast('运行记录来自其他文件，请先切回该文件或运行当前文件。');
  snapping=true;$('shot').disabled=true;shotToast('正在生成截图…');
  try{
-  const images=(kind==='pair'?['code','out']:[kind]).map(k=>[k,snapshot(k)]);
+  const images=(kind==='pair'?['code','out']:[kind]).map(k=>[k,ix?ix.snapshot(k):snapshot(k)]);
   const files=[];
   let reduced=false;
   for(const [k,shot] of images){

@@ -1,0 +1,188 @@
+#workspaceList{width:216px;scrollbar-width:thin}
+.ixBrand{display:block;object-fit:contain;flex:none}
+.ix.vscode .ixLogo .ixBrand{width:20px;height:20px}
+.ix.devcpp .ixLogo .ixBrand{width:17px;height:17px}
+.ix.androidstudio .ixLogo .ixBrand{width:21px;height:21px}
+.ix.vc6 .ixNode .ixBrand{width:16px;height:16px}
+.ix.vc6 .ixLogo .ixBrand{width:20px;height:20px}
+.ix.navicat .ixLogo .ixBrand{width:17px;height:17px}
+.ix.sublime{--chrome:#303030;--bar:#222;--paper:#303030;--panelbg:#242424;--border:#1d1d1d;--hover:#4a4a4a;--ink:#e1e1e1;--text:#c4c4c4;--low:#aaa;--sel:#48566b;--hl:#3c3c3c;--gut:#303030;--numink:#888;--kw:#c792ea;--str:#99c794;--lit:#f9ae58;--def:#5fb4f0;--comment:#808080;--meta:#f97b58;--ixLine:1.5}
+.ix.sublime .ixTitle{background:#383838;height:32px}
+.ix.sublime .ixCaption{color:#eee;font-size:12px}
+.ix.sublime .ixMenus{background:#303030;color:#dedede;height:25px;border-color:#191919}
+.ix.sublime .ixMenus button{padding:0 9px}
+.sublime .ixTree{padding-top:5px}
+.ix.sublime .ixTreeHead{color:#d3d3d3;letter-spacing:1px;font-weight:700;height:32px;padding-left:13px}
+.ix.sublime .ixNode{height:23px}
+.ix.sublime .ixChosen{background:#414141;color:#f7f7f7}
+.ix.sublime .ixTabs{height:37px;padding:4px 0 0 12px;background:#222}
+.ix.sublime .ixTab{background:#272727;padding-inline:11px;min-width:145px;border-radius:6px 6px 0 0;justify-content:space-between;border:0}
+.ix.sublime .ixTab.selected{background:#303030;color:#eee}
+.ix.sublime .ixTabs{border-bottom:0}
+.ix.sublime .ixTab button:first-child{flex:1;min-width:0}
+.ix.sublime .ixV,.ix.sublime .ixH{border:0;background:#191919;width:2px}
+.ix.sublime .ixH{width:auto;height:3px}
+.ix.sublime .ixEditor{margin-right:106px}
+.ix.sublime .ixMap{top:44px}
+.ix.sublime .ixMap i{background:repeating-linear-gradient(90deg,#d2b1e8 0 6px,#9ed8ba 6px 14px,transparent 14px 16px,#babec8 16px 21px)}
+.ix.sublime .ixPanels{background:var(--paper);height:25px;border:none;color:#a6a6a6;font-size:12px}
+.ix.sublime .ixPanels button{border:none}
+.ix.sublime .ixScroll{padding:3px 11px}
+.ix.sublime .ixFoot{background:#202020;height:24px;padding-left:10px}
+.ix.sublime .CodeMirror-gutters{border:0}
+.ix.sublime .CodeMirror-linenumber{padding-left:16px}
+.ix.sublime .cm-operator,.ix.sublime .cm-builtin{color:#f47e62}
+.ix.sublime .cm-variable-2{color:#fac863}
+.ix.sublime .cm-comment{font-style:italic}
+.ix.sublime .ixEnd{color:#969696}
+.ix.navicat{--border:#d3d6da;--chrome:#f5f6f7;--bar:#f2f3f5;--paper:white;--panelbg:#fff;--text:#30343a;--low:#646b70;--ink:#1c1c1c;--sel:#dcefff;--hl:#fffde2;--gut:#f6f7f8;--numink:#81858a;--kw:#0041bf;--str:#b43623;--lit:#a4149c;--comment:#489547;--ixLine:1.5}
+.ix.navicat .ixTitle{height:30px}
+.ix.navicat .ixMenus{height:27px;border-color:#e3e3e3}
+.ix.navicat .ixMenus button{height:25px;padding:0 10px}
+.dbBar,.dbQuery{display:flex;align-items:center;flex:none;overflow:hidden}
+.dbBar{padding:2px 6px;background:linear-gradient(#fff,#f5f7f9);height:65px;border-bottom:1px solid var(--border)}
+.ix .dbBar button{flex-direction:column;gap:2px;min-width:64px;height:58px;font-size:12px;border-radius:3px}
+.ix .dbBar button svg{width:28px;height:28px;color:#4786a5}
+.ix .dbBar .ixSep{height:38px}
+.ix .dbBar .dbOn{background:#e5f2fe;box-shadow:inset 0 0 0 1px #add1ef}
+.ix.navicat .ixTreeHead{height:29px;background:#f6f7f9;padding:0 5px 0 12px}
+.ix.navicat .ixTree .ixNode{height:25px;gap:5px}
+.ix.navicat .ixTree .depth3{padding-left:72px}
+.ix.navicat .ixTree .ixNode svg{height:17px!important;width:17px!important}
+.ix.navicat .ixTabs{height:31px;padding-top:3px}
+.ix.navicat .ixTab{border:1px solid var(--border);border-bottom:0;margin:0 2px 0 4px;border-radius:4px 4px 0 0;padding:0 6px}
+.ix.navicat .ixTab.selected{box-shadow:inset 0 2px #40a2dd}
+.dbQuery{height:34px;gap:5px;padding:0 7px;background:#fafafa;border-bottom:1px solid var(--border)}
+.ix .dbQuery button[data-ix=gear]{min-width:112px;max-width:180px;justify-content:space-between;overflow:hidden;border:1px solid #c5c9cd;border-radius:3px;background:#fff;height:23px}
+.ix .dbRun svg{fill:#3ea35f;color:#338851}
+.ix.navicat .ixV,.ix.navicat .ixH{background:#eef0f3;border-color:#d0d4d9}
+.ix.navicat .ixPanels{height:31px;background:#f6f7f9}
+.ix.navicat .ixPanels button{padding-inline:15px}
+.ix.navicat .ixPanels .selected{background:white;color:#1684c5;box-shadow:inset 0 -2px #2595d3}
+.ix.navicat .ixScroll{padding:0}
+.ix.navicat .ixOut,.ix.navicat .ixCmd:not(:empty){padding:8px 12px}
+.ix.navicat .ixFoot{background:#f6f6f6;height:23px;gap:6px}
+.ix.navicat .ixBottom{height:clamp(96px,var(--ixBottom,34vh),64%)}
+.dbGrid{border-collapse:separate;border-spacing:0;text-align:left;white-space:pre-wrap;font:13px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;min-width:min(95%,610px);width:auto;color:#252b30;background:#fff}
+.dbGrid th,.dbGrid td{min-width:96px;max-width:450px;border-right:1px solid #d7dbe0;border-bottom:1px solid #dee2e6;height:27px;padding:3px 10px;overflow-wrap:anywhere;font-weight:400}
+.dbGrid th{background:#f1f3f6}
+.dbGrid th.dbIdx{min-width:36px;width:36px;text-align:right;padding-inline:7px;font-size:12px;color:#727b86;background:#f4f6f8}
+.dbGrid tbody tr:nth-child(even){background:#f7fbfe}
+.dbGrid tbody tr:hover{background:#e8f4ff}
+.dbGrid td:focus,.dbGrid th:focus{outline:2px solid #3a99db;outline-offset:-2px;background:#e4f2ff}
+.dbGrid thead th:not(.dbIdx):before{content:"▦";color:#3386c4;font:14px 'Segoe UI Symbol';margin-right:7px}
+.dbGrid thead th{position:sticky;top:0;z-index:1}
+.dbStatus{background:#f7f8fa;border-top:1px solid #dbe0e5;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#606971;flex:none}
+.ix.navicat .dbShot{padding:0;white-space:normal}
+.dbShot .dbGrid{min-width:610px}
+.ixWhole .dbShot .dbGrid{min-width:min(610px,100%);table-layout:fixed;width:100%}
+.dbShot .dbGrid :is(td,th){min-width:0;overflow-wrap:anywhere}
+.dbShot .dbGrid thead th{position:static}
+.ix.navicat .cm-keyword{font-weight:bold}
+.ix.navicat .cm-variable-2{color:#794d7f}
+.ix.jupyter{--paper:#fff;--text:#222;--ink:#101010;--sel:#c6ddfa;--hl:#f7f7f7;--kw:#008000;--str:#ba2121;--lit:#080;--comment:#408080;--def:#0000ff;--meta:#a2f;--ixLine:1.5;background:#f5f5f5;font:14px "Helvetica Neue",Arial,"Microsoft YaHei UI",sans-serif}
+.nbWidth{width:min(1140px,96%);margin:0 auto;display:flex;align-items:center;min-width:0;gap:5px}
+.nbHead,.nbMenu,.nbTools{background:white;flex:none;border-bottom:1px solid #e4e4e4}
+.nbHead .nbWidth{height:55px}
+.ix.jupyter .ixLogo{width:33px;height:39px}
+.ix.jupyter .ixLogo svg{width:32px;height:32px}
+.nbWord{font-size:24px;color:#525252;font-weight:400;margin-right:13px;letter-spacing:.5px}
+.ix.jupyter .nbTitle{font-size:19px;max-width:40%;overflow:hidden;text-overflow:ellipsis;justify-content:start}
+.nbHead .ixWeak{font-size:13px;margin-left:-8px}
+.ix.jupyter .nbTrust{font-size:12px;border:1px solid #ccc;border-radius:3px;padding:4px 8px;color:#616161}
+.nbMenu .nbWidth{height:35px;gap:0}
+.nbMenu .ixMenuItem{height:100%;padding:0 12px}
+.nbMenu .ixTool{display:none}
+.nbKernel{margin:0 8px;font-size:13px}
+.nbTools{box-shadow:0 1px 4px #0002;z-index:1}
+.nbTools .nbWidth{height:43px;gap:0;padding:0 4px}
+.ix .nbTools button{border:1px solid #ccc;background:linear-gradient(#fff,#fafafa);width:33px;height:29px;border-radius:3px;margin-left:-1px}
+.ix.jupyter button:hover{background:#e6e6e6}
+.ix .nbTools [data-ix=show]{width:64px}
+.ix .nbTools .ixSep{visibility:hidden;margin:0 3px}
+.nbTools select,.nbChoice{width:140px;height:29px;font:14px Arial;background:white;color:#333;padding:4px 9px;border:1px solid #c4c4c4;border-radius:3px}
+.nbBody{min-height:0;display:flex;flex:1}
+.nbSide{width:170px;background:white;overflow:auto;padding:10px 0}
+.ix .nbSide button{display:block;width:100%;height:25px;text-align:left;overflow:hidden;text-overflow:ellipsis}
+.nbScroll{flex:1;min-width:0;overflow:auto}
+.nbPage{width:min(1140px,96%);min-height:calc(100% - 24px);margin:18px auto 6px;box-shadow:0 1px 12px #0002;background:white;padding:19px 21px 80px 15px}
+.nbCell{border:1px solid transparent;border-radius:2px;padding:5px 4px 4px 0;margin-bottom:9px;position:relative}
+.nbCurrent{border-color:#ababab;box-shadow:inset 5px 0 #4184c5}
+.nbCurrent:focus-within{box-shadow:inset 5px 0 #42a54c;border-color:#66bb6a}
+.nbInput,.nbResult{display:flex;align-items:flex-start;min-width:0}
+.nbPrompt{font:var(--ixSize)/1.5 var(--ixMono);width:93px;text-align:right;flex:none;color:#303f9f;padding:6px 10px 0 2px;overflow-wrap:anywhere}
+.nbResult .nbPrompt{color:#d84315}
+.nbCode{position:relative;flex:1;min-width:0;background:#f7f7f7;border:1px solid #cfcfcf;border-radius:2px}
+.ix.jupyter .nbCode .CodeMirror{position:relative;background:transparent;height:auto}
+.ix.jupyter .CodeMirror-lines{padding:5px 0}
+.ix.jupyter .CodeMirror pre.CodeMirror-line,.ix.jupyter .CodeMirror pre.CodeMirror-line-like{padding-inline:7px}
+.ix.jupyter .cm-keyword,.ix.jupyter .cm-operator{font-weight:bold}
+.ix.jupyter .cm-operator{color:#666}
+.ix.jupyter .cm-comment{font-style:italic}
+.ix.jupyter .nbOutput{flex:1;min-width:0;margin:5px 0 0 0;padding:0 7px;border:0;outline:none;overflow:hidden;resize:none;font:var(--ixSize)/1.5 var(--ixMono);color:#111;white-space:pre-wrap;overflow-wrap:anywhere;background:white;user-select:text}
+.ix.jupyter .nbOutput:focus{outline:1px dashed #6ba2db}
+.nbMD .nbCode{background:white;border-color:transparent}
+.nbMD .CodeMirror{font:16px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif}
+.ix.jupyter .ixFind{top:134px;right:4%;background:white}
+.nbExport .nbPage{min-height:0;flex:none;padding-bottom:30px}
+.nbExport .nbCode .shotCode{background:#f7f7f7;padding:5px 0}
+.nbExport .nbMD .shotCode{background:#fff}
+.nbExport .shotNum{display:none}
+.nbExport .shotRow.active{background:transparent}
+.nbExport .ixLabel{padding:0 20px 8px}
+.nbExport .nbPage{width:95%;max-width:1140px}
+@media(max-width:840px){
+ .ix.sublime .ixMap,.nbKernel,.nbMenu .nbWidth>svg,.nbHead .ixWeak,.nbTools [data-ix=clear],.dbBar .ixSep{display:none}
+ .ix.sublime .ixEditor{margin-right:0}
+ .ix .dbBar button{min-width:0;flex:1}
+ .ix .dbBar button svg{width:23px;height:23px}
+ .nbMenu .ixTool{display:flex}
+ .nbPrompt{width:72px}
+ .nbPage{padding:11px 7px}
+ .ix .dbQuery button[data-ix=gear]{min-width:78px;max-width:105px}
+}
+@media(max-width:600px){
+ .ix .nbTools .ixTool{width:28px}.nbTools .ixSep,.nbTools [data-ix=duplicate],.nbTools [data-ix=tree],.nbTools [data-ix=search],.nbWord,.nbMenu button:nth-child(n+5):not(.ixTool),.dbBar button:nth-child(4),.dbBar button:nth-child(5),.dbBar button:nth-child(6),.dbBar button:last-of-type,.dbQuery .ixTool:not([data-ix=new]){display:none}
+ .nbTools select{width:75px}.ix.jupyter .nbTitle{font-size:16px;max-width:35%}
+ .nbSide{width:100px}.ix.jupyter .nbTrust{font-size:11px}
+ .nbPrompt{width:55px;font-size:12px;padding-right:5px}
+ .ix.navicat .ixMenus .ixTool{padding:0}
+ .ix.navicat .ixMenus button{padding:0 6px}
+ .ix.navicat .ixTree{z-index:6}
+ .ix.sublime .ixTitle .ixCaption{max-width:46%}
+}
+
+.ix.vc6{--chrome:#d4d0c8;--bar:#d4d0c8;--border:#848484;--text:#000;--ink:#000;--lit:#000;--str:#000;--def:#000;--kw:blue;--comment:green;--meta:blue;--hl:white;--ixMono:"Courier New","SimSun",monospace;--ixLine:1.23;--hover:#e5e3df;--sel:#a4c8f2;--low:#282828;font:12px Tahoma,"SimSun",sans-serif;background:var(--chrome);padding:3px}
+.ix.vc6 .ixTitle{background:linear-gradient(90deg,#000080,#1084d0);color:white;height:22px;font-weight:bold;padding-right:3px}
+.ix.vc6 .ixLogo{height:20px;width:22px}
+.ix.vc6 .ixMenus,.ix.vc6 .ixBar,.ix.vc6 .ixPanels,.ix.vc6 .ixFoot{background:var(--chrome);height:24px;border-bottom:1px solid #808080;border-top:1px solid white}
+.ix.vc6 .ixMenus button:hover{background:navy;color:#fff}
+.ix.vc6 .ixBar{height:28px;padding-left:4px;overflow:hidden}
+.ix.vc6 .ixBar:before{background:var(--chrome);box-shadow:inset 1px 1px white,inset -1px -1px gray;width:4px;height:19px}
+.ix.vc6 .ixBar .ixTool{width:24px;height:23px;color:#004187}
+.ix.vc6 .ixTool:hover,.ix.vc6 .ixWin .ixTool,.ix.vc6 .ixTreeHead .ixTool{box-shadow:inset 1px 1px white,inset -1px -1px #424242,inset -2px -2px #888;background:var(--chrome);border-radius:0}
+.ix.vc6 .ixWin .ixTool,.ix.vc6 .ixTreeHead .ixTool{height:16px;width:17px;color:black;margin-left:1px}
+.ix.vc6 .ixWin svg{width:12px;stroke-width:3}
+.ix.vc6 .ixDropBox,.ix.vc6 .ixTree,.ix.vc6 .ixMid,.ix.vc6 .ixBottom{border:2px inset #efede8;border-radius:0}
+.ix.vc6 .ixDropBox{min-width:90px;width:153px;padding-right:3px}
+.ix.vc6 .ixBar .ink-play,.ix.vc6 .ixBar .ink-stop{color:#b60000}
+.ix.vc6 .ixBar .ink-build,.ix.vc6 .ixBar .ink-bug{color:#087a15}
+.ix.vc6 .ixTreeHead{height:20px;padding-left:4px}
+.ix.vc6 .ixNode{height:19px;min-height:19px}
+.ix.vc6 .ixChosen{background:#dedede}
+.ix.vc6 .vcBox{font:11px/9px Arial;border:1px solid gray;width:11px;height:11px;text-align:center}
+.ix.vc6 .ixTabs{height:21px}
+.ix.vc6 .ixTabs:has(.ixTab:only-of-type){display:none}
+.ix.vc6 .ixBottom{flex-direction:column-reverse}
+.ix.vc6 .ixPanels{gap:1px;height:23px;padding-left:3px}
+.ix.vc6 .ixPanels button:not(.ixTool){padding:0 10px;border:1px outset white;border-top:0;height:20px;border-radius:0 0 4px 4px}
+.ix.vc6 .ixPanels button.selected{font-weight:bold;border-bottom-color:#333}
+.ix.vc6 .ixEditor{border-left:17px solid #eee;box-shadow:-1px 0 gray}
+.ix.vc6 .shotNum{display:none}
+.ix.vc6 .ixScroll,.ix.vc6 .shotOut{font:14px/1.23 "Courier New",SimSun,monospace;padding:3px 6px}
+.ix.vc6 .vcRun .ixScroll,.ix.vc6 .shotOut.vcRun{background:#0c0c0c;color:#ddd}
+.ix.vc6 .ixEnd{margin-top:2px}
+.ix.vc6 .ixFoot{height:21px;padding-left:5px}
+.ix.vc6 .ixFoot span:not(.grow){border:1px inset #eee;padding:1px 10px}
+.ix.vc6 .ixFoot .ixPos{min-width:136px}
+@media(max-width:640px){.ix.vc6 .ixMenus button{padding:0 4px}.ix.vc6 .ixBar .ixDropBox{width:95px;min-width:65px}.ix.vc6 .ixPanels button:nth-child(3),.ix.vc6 .ixPanels button:nth-child(4){display:none}}

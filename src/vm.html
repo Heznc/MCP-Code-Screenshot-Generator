@@ -1,0 +1,86 @@
+<div id="workspaceList" class="vmMenu" aria-label="切换工作区" hidden>
+<section><strong>通用与终端</strong>
+<button id="toPy">Python</button>
+<button data-ws="vscode">VS Code</button>
+<button data-ws="sublime">Sublime Text</button>
+<button data-ws="cmd">命令提示符 (CMD)</button>
+<button data-ws="terminal">Windows Terminal</button>
+<button id="toVM">CentOS 7</button>
+</section>
+<section><strong>Web 与后端</strong>
+<button data-ws="webstorm">WebStorm</button>
+<button data-ws="hbuilderx">HBuilderX</button>
+<button data-ws="phpstorm">PhpStorm</button>
+<button data-ws="goland">GoLand</button>
+<button data-ws="rustrover">RustRover</button>
+</section>
+<section><strong>桌面与移动</strong>
+<button data-ws="idea">IntelliJ IDEA</button>
+<button data-ws="androidstudio">Android Studio</button>
+<button data-ws="visualstudio">Visual Studio 2022</button>
+<button data-ws="clion">CLion</button>
+<button data-ws="eclipse">Eclipse</button>
+<button data-ws="zerobrane">ZeroBrane Studio</button>
+</section>
+<section><strong>数据与经典工具</strong>
+<button data-ws="rstudio">RStudio</button>
+<button data-ws="matlab">MATLAB</button>
+<button data-ws="jupyter">Jupyter Notebook</button>
+<button data-ws="navicat">Navicat</button>
+<button data-ws="codeblocks">Code::Blocks</button>
+<button data-ws="devcpp">Dev-C++</button>
+<button data-ws="vc6">Visual C++ 6.0</button>
+</section>
+</div>
+<div id="vm" hidden>
+<div id="vmStage"><div id="vmView">
+<canvas width="1284" height="883" id="vmScreen" aria-label="CentOS 7 桌面及模拟终端"></canvas>
+<button class="vmHit" id="vmApp" title="切换工作区" aria-label="切换工作区" aria-controls="workspaceList" aria-expanded="false"></button>
+<div id="vmBar" aria-label="VMware 菜单栏"></div>
+<textarea id="vmInput" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="终端输入" wrap="off"></textarea>
+</div></div>
+<div id="vmFileMenu" class="vmMenu" hidden>
+<button id="vmRead">导入文本或源码…<small>Ctrl+O</small></button>
+<button id="vmSave">保存当前文本<small>Ctrl+S</small></button>
+<hr>
+<button id="vmTerm">截终端<small>PNG</small></button>
+<button id="vmAll">截全图<small>PNG</small></button>
+<hr>
+<label>清晰度<select id="vmScale"><option value="1">1×</option><option value="2">2×</option></select></label>
+<label>全图布局<select id="vmLayout"><option value="standard">1284 × 883</option><option value="live">当前布局</option></select></label>
+</div>
+<div id="vmEditMenu" class="vmMenu" hidden>
+<button id="vmConfig">终端设置…</button>
+<button id="vmSelect">全选</button><button id="vmCopy">复制文本</button>
+<hr><button id="vmClear">清空当前</button>
+</div>
+<div id="vmViewMenu" class="vmMenu" hidden>
+<button id="vmFit">跟随页面缩放</button>
+<button id="vmRatio">标准比例</button>
+<button id="vmZoom">原尺寸</button>
+<hr><button id="vmSize"><span id="vmSizeText">最大化</span></button>
+<button id="vmRestore">窗口复位</button><button id="vmFullscreen">切换全屏</button>
+<hr><small id="vmGeometry"></small>
+</div>
+<div id="vmModeMenu" class="vmMenu" hidden>
+<button data-mode="shell">命令行</button><button data-mode="vim">Vim</button><button data-mode="free">自定义记录</button>
+<hr><button data-call="vmConfig">终端设置…</button>
+</div>
+<div id="vmQuick" class="vmMenu" hidden>
+<button data-call="vmTerm">截终端</button><button data-call="vmAll">截全图</button>
+<hr><button data-mode="shell">命令行</button><button data-mode="vim">Vim</button><button data-mode="free">自定义记录</button>
+<hr><button data-call="vmConfig">终端设置…</button><button data-call="vmRestore">窗口复位</button>
+</div>
+<div id="vmTabs" class="vmMenu" hidden><button data-call="vmRestore">恢复终端</button><button id="vmToggle">最小化终端</button><hr><button data-call="toPy">返回 Python</button></div>
+<div id="vmHelpMenu" class="vmMenu" hidden><p id="vmHint"></p><p>文件菜单可导入、保存和截图。虚拟机菜单可切换模式。点击左上角图标返回 Python。</p><button data-call="vmConfig">终端设置与使用说明…</button></div>
+<input id="vmFile" type="file" hidden accept=".c,.h,.cpp,.py,.txt,.sh,.log,.java,.md,text/*">
+<dialog id="vmSettings"><form id="vmForm">
+<h2>终端设置</h2>
+<div class="row"><label>用户名<input id="vmUser" maxlength="22" required></label><label>主机名<input id="vmHost" maxlength="32" required></label></div>
+<label>当前路径<input id="vmDir" maxlength="95" list="vmPaths" required></label><datalist id="vmPaths"><option>~</option><option>~/桌面</option><option>/</option><option>/tmp</option></datalist>
+<div class="row"><label>文件名<input id="vmName" maxlength="55" required></label><label>配色<select id="vmTheme"><option value="day">经典白底</option><option value="night">深色终端</option></select></label></div>
+<div class="row"><label>字号<select id="vmFont"><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label><label>窗口宽度<input type="number" min="410" max="1280" id="vmW" required></label><label>窗口高度<input type="number" min="164" max="706" id="vmH" required></label></div>
+<p>命令行模拟 pwd、cd、ls、cat、echo、vim 等常用命令。Vim 用 i 插入，Esc 返回普通模式，:wq 回车保存并退出。自定义记录可直接粘贴命令与输出。</p>
+<p>此工作区仅做界面演示，不运行系统命令。文件保存在浏览器草稿里。请勿输入密码。</p>
+<div class="row"><button type="button" id="vmReset">清除终端草稿</button><span class="grow"></span><button type="button" id="vmCancel">取消</button><button class="primary">应用</button></div>
+</form></dialog></div>

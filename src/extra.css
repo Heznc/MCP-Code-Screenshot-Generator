@@ -1,0 +1,79 @@
+
+#workspaceList:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:806px;padding:8px;gap:5px}
+#workspaceList section{min-width:0;display:block;background:none}
+#workspaceList section strong{display:block;padding:5px 0 7px 10px;font-size:12px;opacity:.68}
+#workspaceList section button{font-size:13px;gap:7px;min-height:32px;padding:3px 2px 3px 22px;white-space:nowrap;overflow:hidden}
+#workspaceList section button svg,#workspaceList section button img{flex:none}
+@media(max-width:790px){#workspaceList:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));width:415px}}
+@media(max-width:398px){#workspaceList:not([hidden]){grid-template-columns:1fr;width:226px}}
+.fileBadge{display:inline-block;min-width:16px;font:700 13px Consolas;letter-spacing:-.6px}
+.ix .cm-tag,.ix .cm-bracket{color:var(--meta)}.ix .cm-attribute,.ix .cm-variable-2,.ix .cm-qualifier{color:var(--kw)}
+.ix .cm-property{color:var(--def)}
+.ix.jbExtra .ixTitle{background:linear-gradient(100deg,var(--accent,#293f51),#2b2d30 37%)}
+.ix.webstorm{--accent:#1b5058}.ix.phpstorm{--accent:#57335a}.ix.goland{--accent:#24496a}.ix.rustrover{--accent:#5a343c}.ix.clion{--accent:#275644}.ix.androidstudio{--accent:#264745}
+.ix.jbExtra .ixTitle .ixBadge{background:var(--accent);border:1px solid #fff3}
+.ix.jbExtra .ixPanels button{font-size:13px}
+.ix.jbExtra .cm-tag,.ix.jbExtra .cm-bracket{color:#e8bf6a}
+.ix.jbExtra .cm-attribute{color:#bababa}.ix.jbExtra .cm-variable-2{color:#c77dbb}
+.ix.hbuilderx{--chrome:#ecf6ee;--text:#273e37;--border:#d6eadd;--paper:#fafff6;--panelbg:#f1f8ef;--gut:#f3f9ee;--bar:#eaf5e9;--sel:#bee5cf;--hl:#e9f4df;--meta:#278666;--str:#b05125;--kw:#215fb7;--numink:#74977d;--ixLine:1.56}
+.ix.hbuilderx .ixTitle,.ix.hbuilderx .ixMenus{background:#e6f3e7;border-color:#caddca}
+.ix.hbuilderx .ixMenus{height:32px}.ix.hbuilderx .ixTab.selected{border-top:2px solid #14a971}
+.ix.hbuilderx .ixTreeHead,.ix.hbuilderx .ixTabs{height:33px}
+.ix.hbuilderx .ixNode{height:24px}.ix.hbuilderx .ixFoot{background:#d4e9d7;color:#346547}
+.ix.hbuilderx .ixPanels .selected{color:#00875b;border-bottom:2px solid #08a56c}
+.ix.visualstudio{--chrome:#2d2d30;--text:#f0f0f0;--low:#b8b8b9;--border:#434346;--paper:#1e1e1e;--panelbg:#252526;--bar:#2d2d30;--gut:#1e1e1e;--ink:#dcdcdc;--numink:#669fb8;--kw:#569cd6;--lit:#b5cea8;--str:#ce9178;--def:#dcdcaa;--comment:#6a9955;--meta:#9cdcfe;--hl:#252526;--hover:#464649;--sel:#264f78}
+.ix.visualstudio .ixTitle,.ix.visualstudio .ixBar{background:#2d2d30;color:#eee;height:34px;border:0}
+.ix.visualstudio .ixCaption{background:#444447;padding:2px 10px;border-radius:5px;margin-left:14px}
+.ix.visualstudio .ixBar button{border:1px solid #555;margin:0 2px}
+.ix.visualstudio .ixBar .ixTool{border:none}
+.ix.visualstudio .ixFoot,.ix.visualstudio .ixTab.selected{background:#007acc;color:white}
+.ix.visualstudio .ixSim{color:#fff}.ix.visualstudio .ixTreeHead{background:#3f3f46}
+.ix.visualstudio .ixScroll,.ix.visualstudio .shotOut{font-size:13px}.ix.visualstudio .ixBar svg{filter:none}
+.ix.visualstudio .cm-variable-3,.ix.visualstudio .cm-type{color:#4ec9b0}
+.ix.zerobrane{--paper:#fcfcfc;--gut:#f3f4f7;--bar:#f0f3f8;--kw:#0000bc;--str:#a5262a;--comment:#218640;--hl:#fffdeb;--ixMono:"Courier New",monospace}
+.ix.zerobrane .ixBottom{flex-direction:column-reverse}.ix.zerobrane .ixTreeHead{background:#dde6f0}
+.ix.zerobrane .ixCmd,.ix.zerobrane .ixEnd{color:#2859a2}
+.ix.rstudio{--chrome:#e4e8ed;--bar:#e6ebf1;--border:#bcc4ce;--lit:#0000ff;--kw:#0000ff;--str:#15812f;--hl:white;--comment:#558a54;--gut:#f3f5f8;--ixLine:1.42}
+.ix.rstudio .ixWork{padding:4px}
+.ix.rstudio .ixTree,.ix.rstudio .ixMid,.ix.rstudio .ixBottom{border:1px solid #a7b2be;border-radius:5px}
+.ix.rstudio .ixTree{width:clamp(220px,var(--ixSide),48%)}
+.ix.rstudio .ixH,.ix.rstudio .ixV{border:0}
+.ix.rstudio .ixTreeHead,.ix.rstudio .ixTabs,.ix.rstudio .ixPanels{height:30px;background:linear-gradient(white,#e6eaf0);font-size:12px}
+.rsLine,.mlPath{display:flex;align-items:center;gap:7px;min-height:25px;white-space:nowrap;overflow:hidden;flex:none;padding:2px 7px;border-bottom:1px solid var(--border);font-size:12px}
+.rsLine span{color:#69778a;overflow:hidden;text-overflow:ellipsis}
+.rsLine svg,.mlPath svg{width:16px;height:16px;flex:none}
+.rsEnv{min-height:46%;flex:none;border-bottom:5px solid #d4d9df}
+.ix.rstudio .ixOut,.ix.rstudio .shotOut{color:#143aa0}
+.ix.matlab{--bar:#e9eff6;--chrome:#ecf2f8;--border:#b5c6d7;--gut:#f8f8f8;--kw:#0000ff;--str:#a020f0;--hl:white;--comment:#228b22;--ink:black}
+.ix.matlab .ixMenus,.ix.matlab .ixTreeHead,.ix.matlab .ixPanels{background:#256596;color:white;height:25px}
+.ix.matlab .ixMenus button:nth-child(4),.ix.matlab .ixMenus button:hover{color:#234567;background:#f4f7fb}
+.mlRibbon{display:flex;align-items:center;background:linear-gradient(white,#e6eef7);height:65px;flex:none;overflow:hidden}
+.ix .mlRibbon button{height:60px;flex-direction:column;font:12px "Segoe UI";border-right:1px solid #c6d0de;padding:2px 14px;color:#334766}
+.ix .mlRibbon button svg{width:24px;height:24px;color:#3378ae}
+.ix .mlRibbon [data-ix=show] svg{fill:#49a839;color:#397d25}
+.mlPath{background:white}.ix.matlab .ixPanels button{color:white;border:0}
+.ix.matlab .ixPanels .selected{background:#26679c;font-weight:bold}
+.ix.matlab .ixOutline{width:21vw}.ix.matlab .ixTree,.ix.matlab .ixOutline{background:white}
+.ix.deskTerm{--paper:#0c0c0c;--chrome:#0c0c0c;--ink:#ccc;--sel:#254563;--hl:#0c0c0c;--text:#eee;--hover:#484848;--ixLine:1.2;--ixMono:Consolas,"SimSun",monospace;background:#0c0c0c;color:#ddd}
+.ix.deskTerm .ixTitle{height:32px;color:#111;background:white;gap:3px}
+.ix.deskTerm .ixTitle button:hover{background:#aaa5}
+.ix.terminal{--ixLine:1.36;--ixMono:"Cascadia Mono",Consolas,"Microsoft YaHei UI",monospace}
+.ix.terminal .ixTitle{height:42px;background:#222;color:#eee;padding-left:4px}
+.ix.terminal .ixTabs{background:transparent;height:40px;max-width:70%;border:none;min-width:0;flex:0 1 auto;padding-top:6px}
+.ix.terminal .ixTab{border:none;padding:0 6px;gap:5px;min-width:135px;width:212px;justify-content:space-between;border-radius:8px 8px 0 0;flex:none}
+.ix.terminal .ixTab.selected{background:#0c0c0c;color:#eee}
+.ix.terminal .ixTab button:first-child{white-space:nowrap;overflow:hidden}
+.ix.terminal .ixTab button:first-child svg{flex:none;min-width:16px}
+.ix.deskTerm .CodeMirror-cursor{border-color:#eee}
+.ix.cmd .CodeMirror-cursor{border:0;border-bottom:4px solid white;width:.55em}
+.ix.deskTerm .termLabel{font-size:12px;opacity:.78}
+.termCursor{display:inline-block;width:.55em;border-bottom:3px solid #eee;vertical-align:bottom}
+.terminal .termCursor{width:1px;height:1.12em;background:#eee;border:none;vertical-align:text-bottom}
+.ix.deskTerm .ixFind{top:46px;right:4px}
+.ix.deskTerm .CodeMirror-lines,.ix.deskTerm .shotCode{padding:3px 0}
+.ix.terminal .CodeMirror-lines,.ix.terminal .shotCode{padding:9px 6px}
+.ix.termExport .shotNum,.ix.termExport .shotCode:before{display:none}
+.ix.termExport .ixLabel{color:#bbb;align-self:flex-end;margin:4px 10px}
+#termSetup{width:min(94vw,465px)}#termForm{display:grid;gap:12px}#termForm p{font-size:13px;color:#bbc2cd;line-height:1.6}
+@media(max-width:1080px){.ix.visualstudio .ixMenuItem:nth-of-type(n+7){display:none}.ix.visualstudio .ixCaption{display:none}.ix.hbuilderx .ixMenus .ixTool:nth-of-type(n+13){display:none}}
+@media(max-width:730px){.ix.hbuilderx .ixMenus .ixTool,.ix.hbuilderx .ixMenus .ixSep{display:none}.ix .ixCaption{max-width:42vw;white-space:nowrap;text-overflow:ellipsis}.ix.deskTerm .ixTitle [data-ix=gear].termLabel{display:none}.ix.terminal .ixTabs{max-width:47vw}.ix.terminal .ixTab{width:45vw}.ix.visualstudio .ixMenuItem:nth-of-type(n+5){display:none}.ix.rstudio .ixTree,.ix.visualstudio .ixTree{right:0;left:auto}.ix .mlRibbon button{padding-inline:6px}}
