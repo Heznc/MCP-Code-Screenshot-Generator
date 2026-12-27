@@ -2,6 +2,10 @@
 
 [简体中文](CHANGELOG.md) · **English**
 
+## v1.4.0 · Stable release
+
+- Published Offline, Local and AI editions with the `MCP-Code-Screenshot-Generator` prefix for ZIP files and extracted folders. Existing `python-lite` registrations remain compatible.
+
 ## v1.4.0-preview.1 · Public preview
 
 - Added WebStorm, HBuilderX, PhpStorm, GoLand, RustRover, CLion, Android Studio, Visual Studio 2022, RStudio, MATLAB and ZeroBrane Studio.
@@ -29,4 +33,4 @@ Improved high-DPI terminal rendering and browser scaling. Added the workspace sw
 
 Introduced the offline HTML, Python input and execution in Local, and 12 tools with per-run approval in AI. Added import, labeled simulated output, capture formats, build tests and checksums.
 
-[Current release notes](docs/RELEASE-NOTES-v1.4.0-preview.1.md) · [Edition comparison](docs/EDITIONS.en.md)
+[Current release notes](docs/RELEASE-NOTES-v1.4.0.md) · [Edition comparison](docs/EDITIONS.en.md)

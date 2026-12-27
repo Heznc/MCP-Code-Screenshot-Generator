@@ -2,12 +2,12 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> · <strong>English</strong>　｜　
-  <a href="https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-AI.zip"><strong>Download AI edition ↓</strong></a> · <a href="README-AI.en.md">Set up MCP</a> · <a href="https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/tag/v1.4.0-preview.1">All editions and checksums</a>
+  <a href="https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0/MCP-Code-Screenshot-Generator-v1.4.0-AI.zip"><strong>Download AI edition ↓</strong></a> · <a href="README-AI.en.md">Set up MCP</a> · <a href="https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/tag/v1.4.0">All editions and checksums</a>
 </p>
 
 **MCP Code Screenshot Generator** (formerly PyDesk Snap) lets an AI agent write code and call a local Model Context Protocol (MCP) server to turn the source and simulated output into a single PNG. Describe an example for a tutorial, blog post or class demo. If you already have the code, drop it into the browser and export screenshots offline without installing a full IDE.
 
-**31 MCP tools** · **24 workspaces** · **20 syntax modes** · **31 file extensions** · `v1.4.0-preview.1`
+**31 MCP tools** · **24 workspaces** · **20 syntax modes** · **31 file extensions** · [![v1.4.0](https://img.shields.io/badge/release-v1.4.0-238636)](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/tag/v1.4.0)
 
 ## From a prompt to a screenshot
 
@@ -48,13 +48,13 @@ To verify the result, ask the agent to call `run_code`, review the request in th
 
 ## Which ZIP should I download?
 
-Existing release files keep the `PyDeskSnap` prefix. Your current `python-lite` registration still works.
+Starting with v1.4.0, downloads use the `MCP-Code-Screenshot-Generator` prefix. Your current `python-lite` registration still works.
 
 | Goal | Download ZIP | Start here |
 | --- | --- | --- |
-| Edit files or prepare a handout on a shared computer | [**Offline**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-Offline.zip) | Open `Python-Demo.html`. Works without a network connection. |
-| Run Python with interactive input | [**Local**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-Local.zip) | On Windows with Python 3.9+, launch `Start-Python.cmd`. |
-| Let an AI client edit and export a temporary workspace | [**AI**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-AI.zip) | [Register the MCP server](README-AI.en.md), then request `open_workspace`. |
+| Edit files or prepare a handout on a shared computer | [**Offline**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0/MCP-Code-Screenshot-Generator-v1.4.0-Offline.zip) | Open `Python-Demo.html`. Works without a network connection. |
+| Run Python with interactive input | [**Local**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0/MCP-Code-Screenshot-Generator-v1.4.0-Local.zip) | On Windows with Python 3.9+, launch `Start-Python.cmd`. |
+| Let an AI client edit and export a temporary workspace | [**AI**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0/MCP-Code-Screenshot-Generator-v1.4.0-AI.zip) | [Register the MCP server](README-AI.en.md), then request `open_workspace`. |
 
 All editions share the same interface. AI includes Local. Opening the HTML directly always starts offline mode. The interface uses Chinese and some English IDE labels. The guides include both languages.
 

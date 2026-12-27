@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / 'dist'
 VERSION = (ROOT / 'VERSION').read_text('ascii').strip()
-PREFIX = 'PyDeskSnap-v' + VERSION
+PREFIX = 'MCP-Code-Screenshot-Generator-v' + VERSION
 WEB = 'Python-Demo.html'
 SHARED = [WEB, 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'vendor/codemirror/LICENSE',
           'docs/GUIDE.md', 'docs/EDITIONS.md', 'docs/IDE.md', 'docs/CENTOS.md', 'SECURITY.md', 'examples/scores.py']

@@ -1,6 +1,6 @@
 # PyDesk Snap · AI 协作版
 
-[English](#english) · **1.4.0-preview.1** · [版本对照](../docs/EDITIONS.md) · [界面与格式](../docs/IDE.md) · [CentOS 7](../docs/CENTOS.md)
+[English](#english) · **1.4.0** · [版本对照](../docs/EDITIONS.md) · [界面与格式](../docs/IDE.md) · [CentOS 7](../docs/CENTOS.md)
 
 点左上角的软件图标切换 24 个工作区。手填或预设的输出带有模拟标识。
 

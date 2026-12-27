@@ -2,6 +2,10 @@
 
 **简体中文** · [English](CHANGELOG.en.md)
 
+## v1.4.0 · 正式版
+
+- 发布离线版、本机运行版和 AI 协作版。三个 ZIP 和解压目录统一使用 `MCP-Code-Screenshot-Generator` 前缀，已有的 `python-lite` 配置仍可使用。
+
 ## v1.4.0-preview.1 · 公开预览
 
 - 中英文说明、操作教程、MCP 接入和三版下载指引。公开版使用 Canvas 渐变背景。
@@ -47,4 +51,4 @@
 - Local 增加本机执行、交互输入和停止。AI 包含独立临时工作区、12 个 MCP 工具及每次运行前确认。
 - 提供离线构建脚本、基础测试、第三方声明和版本校验清单。
 
-[三个包怎么选](docs/EDITIONS.md) · [当前发布说明](docs/RELEASE-NOTES-v1.4.0-preview.1.md) · [首次发布说明](docs/RELEASE-NOTES-v1.0.0.md)
+[三个包怎么选](docs/EDITIONS.md) · [当前发布说明](docs/RELEASE-NOTES-v1.4.0.md) · [首次发布说明](docs/RELEASE-NOTES-v1.0.0.md)

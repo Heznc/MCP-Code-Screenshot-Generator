@@ -22,9 +22,9 @@ On a development machine with Playwright and Chrome, run the scripts in `tests/b
 1. Update `VERSION`, the server version, bilingual changelogs, edition guides and release notes. Review [third-party notices](../THIRD_PARTY_NOTICES.en.md).
 2. Check the intended remote and branch. Review the staged diff and exclude personal files, exports, temporary data and ZIPs.
 3. Commit the source and generated HTML. Create an annotated version tag matching `VERSION` and push the branch and tag.
-4. Create a draft release from that tag. Use the [bilingual notes](RELEASE-NOTES-v1.4.0-preview.1.md) and upload the three ZIPs and `SHA256SUMS.txt` from `dist/`. Mark preview builds as pre-releases.
+4. Create a draft release from that tag. Use the [bilingual notes](RELEASE-NOTES-v1.4.0.md) and upload the three ZIPs and `SHA256SUMS.txt` from `dist/`. Mark preview builds as pre-releases.
 5. Check file names and hashes before publishing, then verify the release page and downloads. The repository workflow builds and tests only.
 
 The automatic GitHub source archives do not replace the three user editions.
 
-The GitHub project name is **MCP Code Screenshot Generator**. Describe how agents write code and export screenshots with simulated output through MCP. Keep relevant topics such as `mcp-server`, `code-screenshot`, `ai-agents` and `code-to-image`. Existing release assets retain the `PyDeskSnap` prefix.
+The GitHub project name is **MCP Code Screenshot Generator**. Describe how agents write code and export screenshots with simulated output through MCP. Keep relevant topics such as `mcp-server`, `code-screenshot`, `ai-agents` and `code-to-image`. Stable releases use the `MCP-Code-Screenshot-Generator` prefix.

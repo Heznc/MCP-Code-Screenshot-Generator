@@ -2,12 +2,12 @@
 
 <p align="center">
   <strong>简体中文</strong> · <a href="README.en.md">English</a>　｜　
-  <a href="https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-AI.zip"><strong>下载 AI 版 ↓</strong></a> · <a href="README-AI.md">接入 MCP</a> · <a href="https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/tag/v1.4.0-preview.1">全部版本与校验值</a>
+  <a href="https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0/MCP-Code-Screenshot-Generator-v1.4.0-AI.zip"><strong>下载 AI 版 ↓</strong></a> · <a href="README-AI.md">接入 MCP</a> · <a href="https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/tag/v1.4.0">全部版本与校验值</a>
 </p>
 
 **MCP 代码截图生成器**（MCP Code Screenshot Generator，原 PyDesk Snap）让 AI 在写完代码后，直接调用本地 MCP 服务，把源码和模拟输出排成一张 PNG。做教程、写技术博客或准备课堂演示时，描述想展示的例子就行。已有代码也可以拖进浏览器，离线生成截图，无需安装大型 IDE。
 
-**31 个 MCP 工具**　·　**24 个工作区**　·　**20 种语法高亮**　·　**31 种文件后缀**　·　`v1.4.0-preview.1`
+**31 个 MCP 工具**　·　**24 个工作区**　·　**20 种语法高亮**　·　**31 种文件后缀**　·　[![v1.4.0](https://img.shields.io/badge/release-v1.4.0-238636)](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/tag/v1.4.0)
 
 ## 让 AI 写代码，再生成一张图
 
@@ -48,13 +48,13 @@
 
 ## 选哪个版本
 
-现有发行包沿用 `PyDeskSnap` 文件名，已配置的 `python-lite` 服务可以继续使用。
+从 v1.4.0 起，发行包使用 `MCP-Code-Screenshot-Generator` 文件名前缀。已配置的 `python-lite` 服务可以继续使用。
 
 | 你要做什么 | 下载 ZIP | 从哪里开始 |
 | --- | --- | --- |
-| 在机房或临时电脑上编辑、配图 | [**Offline**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-Offline.zip) | 双击 `Python-Demo.html`，可断网使用 |
-| 运行 Python，输入数据，检查结果 | [**Local**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-Local.zip) | 在装有 Python 3.9+ 的 Windows 电脑上双击 `Start-Python.cmd` |
-| 让 AI 操作同一个临时工作区 | [**AI**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0-preview.1/PyDeskSnap-v1.4.0-preview.1-AI.zip) | 先[注册本地 MCP 服务](README-AI.md)，再让客户端调用 `open_workspace` |
+| 在机房或临时电脑上编辑、配图 | [**Offline**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0/MCP-Code-Screenshot-Generator-v1.4.0-Offline.zip) | 双击 `Python-Demo.html`，可断网使用 |
+| 运行 Python，输入数据，检查结果 | [**Local**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0/MCP-Code-Screenshot-Generator-v1.4.0-Local.zip) | 在装有 Python 3.9+ 的 Windows 电脑上双击 `Start-Python.cmd` |
+| 让 AI 操作同一个临时工作区 | [**AI**](https://github.com/Heznc/MCP-Code-Screenshot-Generator/releases/download/v1.4.0/MCP-Code-Screenshot-Generator-v1.4.0-AI.zip) | 先[注册本地 MCP 服务](README-AI.md)，再让客户端调用 `open_workspace` |
 
 三个包的界面相同。AI 包含 Local 的功能。直接打开任意包里的 HTML 都是离线模式。下载源码包后，也可以直接使用根目录下的入口。
 

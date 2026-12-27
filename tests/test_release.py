@@ -19,7 +19,7 @@ class ReleaseTests(unittest.TestCase):
         manifest = dict(line.split('  ', 1)[::-1] for line in
                         (DIST/'SHA256SUMS.txt').read_text('ascii').splitlines())
         for edition in ('Offline', 'Local', 'AI'):
-            path = DIST / f'PyDeskSnap-v{version}-{edition}.zip'
+            path = DIST / f'MCP-Code-Screenshot-Generator-v{version}-{edition}.zip'
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), manifest[path.name])
             with ZipFile(path) as z:
                 self.assertIsNone(z.testzip())
@@ -44,7 +44,7 @@ class ReleaseTests(unittest.TestCase):
     def test_bilingual_guides(self):
         version = (ROOT/'VERSION').read_text('ascii').strip()
         for edition in ('Offline', 'Local', 'AI'):
-            path = DIST / f'PyDeskSnap-v{version}-{edition}.zip'
+            path = DIST / f'MCP-Code-Screenshot-Generator-v{version}-{edition}.zip'
             with ZipFile(path) as z:
                 names = [n[len(path.stem)+1:] for n in z.namelist()]
                 for f in names:
